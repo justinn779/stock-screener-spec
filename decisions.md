@@ -15,6 +15,18 @@
 
 ---
 
+## 2026-12-10 執行 001-repo-split：stock 拆成三個獨立 repo
+
+- **決定**：照 `requirements/001-repo-split.md` 的操作流程，把原本單一的 `justinn779/stock` repo 拆成三個：`stock`（只留前端）、[stock-backend](https://github.com/justinn779/stock-backend)（後端，`git filter-repo` 保留完整歷史）、[stock-spec](https://github.com/justinn779/stock-spec)（規格/決策，`git filter-repo` 保留完整歷史，也就是這份檔案現在所在的 repo）。`stock` repo 的 `CLAUDE.md` 已更新，`pr-check.yml`／`path-permission-check.yml`／`main` 分支的必要狀態檢查都同步調整；GitHub Projects 看板已連結三個 repo；`stock` repo 當下沒有任何開放 Issue，所以沒有東西需要搬遷。
+- **原因**：Josh 在確認規格書列出的代價（搬歷史、Issue 編號重開、Render 短暫停機、CI/staging 腳本都要調整）之後，明確回覆「現在就拆」。
+- **已知限制 / 未完成**：
+  - 遷移前用 `git log --name-only` 掃過，有 14 個 commit 同時動到 `frontend/` 和 `backend/`（混合 commit），拆分後這些 commit 在各自新 repo 只保留該 repo 範圍內的檔案異動，屬於規格書已經預期、可接受的風險。
+  - **Render 後台把 Web Service 改接到 `stock-backend` repo 還沒做**——這會讓正式後端服務短暫中斷，agent 沒有自己執行，留給 Josh 選時機親自操作（或明確指示 agent 用已登入的瀏覽器執行）。
+  - `tests/e2e/`（QA 用）這次沒有搬動，仍留在 `stock` repo。
+  - 「多 repo 的 Agent Teams 要怎麼跨 repo 協作」這個更進階的問題，規格書明確排除在這次範圍外，目前是 PM 隊長手動在三個 repo 之間切換 context。
+- **相關**：`requirements/001-repo-split.md`、[justinn779/stock#3](https://github.com/justinn779/stock/pull/3)（`stock` repo 的清理 PR）。
+- **核准人**：Josh
+
 ## 2026-12-10 手動步驟清單全部完成（除了 Docker Desktop）
 
 - **決定**：`spec/manual-steps.md` 列的手動步驟，除了「安裝 Docker Desktop」以外全部完成——Render（Auto-Deploy 確認已關、Deploy Hook 建立、`RENDER_DEPLOY_HOOK_URL` secret 設定）、GitHub（`main` 分支保護、11 個標籤、Projects 看板）、Telegram（確認團隊 Bot 已存在、取得 chat_id、填入 `team-secrets.ps1` 並實測推播成功）、`agent-team-template` 推到 GitHub 私有 repo。這些操作由 agent 用 GitHub CLI（`gh`）、GitHub GraphQL API 與瀏覽器（沿用 Josh 已登入的 Chrome session）直接執行，過程中 Josh 明確同意「以後都要你自己操作」。

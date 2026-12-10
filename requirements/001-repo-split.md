@@ -59,15 +59,15 @@
 
 ## 4. 驗收標準
 
-- [ ] `stock-backend` repo 存在，`git log` 可以看到搬遷前的 commit 歷史（至少能看到搬遷前 `backend/` 相關的 commit，用 `git log --follow` 驗證）
-- [ ] `stock-spec` repo 存在，`spec/api.md`、`spec/decisions.md` 等檔案內容跟搬遷前一致
-- [ ] `stock`（前端）repo 的 GitHub Pages 網址不變，`npm run build` 可以正常跑
-- [ ] `stock-backend` 的 `pr-check.yml` 只跑後端測試（不再有 `frontend-check` job，因為沒有 frontend 資料夾了）
-- [ ] `stock`（前端）的 `pr-check.yml` 只跑前端測試
-- [ ] `path-permission-check.yml` 在三個 repo 分別調整：`stock-backend` 不需要再檢查 `back/*` 分支只能改 `backend/**`（因為整個 repo 就是後端，直接檢查「有沒有改到不該改的設定檔」即可，或視情況拿掉這個 workflow）
-- [ ] `start-staging.ps1` 能正確處理「後端程式碼在另一個 repo」的情況（可能需要先 clone 或假設兩個 repo 都已經在本機相鄰目錄）
-- [ ] Render 後台已改接 `stock-backend`，手動觸發一次部署成功
-- [ ] 這份規格書列出的所有手動步驟都已經在交付清單中列給 Josh
+- [x] `stock-backend` repo 存在，`git log` 可以看到搬遷前的 commit 歷史（至少能看到搬遷前 `backend/` 相關的 commit，用 `git log --follow` 驗證）
+- [x] `stock-spec` repo 存在，`spec/api.md`、`spec/decisions.md` 等檔案內容跟搬遷前一致（即這個 repo）
+- [ ] `stock`（前端）repo 的 GitHub Pages 網址不變，`npm run build` 可以正常跑——`npm run build` 已在 [justinn779/stock#3](https://github.com/justinn779/stock/pull/3) 驗證過；GitHub Pages 實際部署網址要等 PR 合併、打版本標籤後才能最終確認
+- [x] `stock-backend` 的 `pr-check.yml` 只跑後端測試（不再有 `frontend-check` job，因為沒有 frontend 資料夾了）
+- [ ] `stock`（前端）的 `pr-check.yml` 只跑前端測試——已在 PR #3 改好（拿掉 `backend-check`），等合併後才算真正生效
+- [x] `path-permission-check.yml` 在三個 repo 分別調整：`stock-backend` 拿掉這個 workflow（整個 repo 就是後端，暫不需要路徑權限檢查）；`stock` 拿掉 `back/*`、`spec/*` 規則，只留 `front/*`、`qa/*`；`stock-spec` 目前沒有這個 workflow（純文件 repo，暫不需要）
+- [x] `start-staging.ps1` 能正確處理「後端程式碼在另一個 repo」的情況（改成假設 `stock-backend` clone 在 `stock` 旁邊的同層目錄 `../stock-backend`）
+- [ ] Render 後台已改接 `stock-backend`，手動觸發一次部署成功——**尚未執行**，會讓正式服務短暫中斷，等 Josh 指示時機
+- [x] 這份規格書列出的所有手動步驟都已經在交付清單中列給 Josh（見下方新增的「執行紀錄」一節，以及本倉庫 `decisions.md` 2026-12-10 條目）
 
 ## 5. 相依性
 
