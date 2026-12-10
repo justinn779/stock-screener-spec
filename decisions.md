@@ -21,9 +21,9 @@
 - **原因**：Josh 在確認規格書列出的代價（搬歷史、Issue 編號重開、Render 短暫停機、CI/staging 腳本都要調整）之後，明確回覆「現在就拆」。
 - **已知限制 / 未完成**：
   - 遷移前用 `git log --name-only` 掃過，有 14 個 commit 同時動到 `frontend/` 和 `backend/`（混合 commit），拆分後這些 commit 在各自新 repo 只保留該 repo 範圍內的檔案異動，屬於規格書已經預期、可接受的風險。
-  - **Render 後台把 Web Service 改接到 `stock-backend` repo 還沒做**——這會讓正式後端服務短暫中斷，agent 沒有自己執行，留給 Josh 選時機親自操作（或明確指示 agent 用已登入的瀏覽器執行）。
   - `tests/e2e/`（QA 用）這次沒有搬動，仍留在 `stock` repo。
   - 「多 repo 的 Agent Teams 要怎麼跨 repo 協作」這個更進階的問題，規格書明確排除在這次範圍外，目前是 PM 隊長手動在三個 repo 之間切換 context。
+- **後續補充（同日）**：Josh 確認後，agent 用瀏覽器（沿用 Josh 已登入的 Render／GitHub session）完成 Render 改接：Render 的 GitHub App 原本只有 `stock` 的存取權限，需要先到 GitHub 的「Installed GitHub Apps」設定頁加上 `stock-backend`（這一步 GitHub 要求 sudo-mode 信箱驗證，由 Josh 本人完成，agent 沒有自己點驗證信）；接著把 Web Service 的 Source 改成 `justinn779/stock-backend`、Root Directory 從 `backend/` 清空（程式碼現在在 repo 根目錄），Dockerfile Path／Docker Build Context 由 Render 自動校正為 `./Dockerfile`／`.`；手動觸發 Deploy latest commit（`9df34d5`）後，連線 Supabase PostgreSQL、15 個 Flyway migration 驗證通過、服務轉為 Live，`GET /api/symbols` 回傳正常資料，驗證成功。
 - **相關**：`requirements/001-repo-split.md`、[justinn779/stock#3](https://github.com/justinn779/stock/pull/3)（`stock` repo 的清理 PR）。
 - **核准人**：Josh
 

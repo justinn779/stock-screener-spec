@@ -66,7 +66,7 @@
 - [ ] `stock`（前端）的 `pr-check.yml` 只跑前端測試——已在 PR #3 改好（拿掉 `backend-check`），等合併後才算真正生效
 - [x] `path-permission-check.yml` 在三個 repo 分別調整：`stock-backend` 拿掉這個 workflow（整個 repo 就是後端，暫不需要路徑權限檢查）；`stock` 拿掉 `back/*`、`spec/*` 規則，只留 `front/*`、`qa/*`；`stock-spec` 目前沒有這個 workflow（純文件 repo，暫不需要）
 - [x] `start-staging.ps1` 能正確處理「後端程式碼在另一個 repo」的情況（改成假設 `stock-backend` clone 在 `stock` 旁邊的同層目錄 `../stock-backend`）
-- [ ] Render 後台已改接 `stock-backend`，手動觸發一次部署成功——**尚未執行**，會讓正式服務短暫中斷，等 Josh 指示時機
+- [x] Render 後台已改接 `stock-backend`，手動觸發一次部署成功——Source 改成 `justinn779/stock-backend`、Root Directory 清空（原本 `backend/`，因為程式碼現在在 repo 根目錄）、Dockerfile Path/Build Context 自動校正為 `./Dockerfile`／`.`；手動 Deploy latest commit（`9df34d5`）成功，連上 Supabase PostgreSQL、15 個 Flyway migration 驗證通過，`GET /api/symbols` 回傳正常資料
 - [x] 這份規格書列出的所有手動步驟都已經在交付清單中列給 Josh（見下方新增的「執行紀錄」一節，以及本倉庫 `decisions.md` 2026-12-10 條目）
 
 ## 5. 相依性
