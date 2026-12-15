@@ -1,8 +1,8 @@
 # API 合約 — v0
 
 > v0：這份文件是依現有 controller 程式碼盤點出的「目前實際行為」，不是先設計好的合約。
-> 從 v1 開始，任何變更都要先經過「合約變更」Issue 與 PM 核准（見 `spec/gates.yml` 的
-> `G2_api_contract` / `api_contract_change`），不能由 Front/Back 自己直接改這份文件。
+> 從 v1 開始由 SA 維護：SA 依確認過的 spec 修改並升版號。Front、Back 發現不夠用時開
+> `contract-change` Issue，不自己改這份文件。
 >
 > 盤點依據：`backend/src/main/java/tw/justin/stockwash/**/*Controller.java`
 > （2026-12-09，commit `978a0fa`）。回應型別只標 DTO/型別名稱，完整欄位請直接看對應
