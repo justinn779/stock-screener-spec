@@ -2,8 +2,8 @@
 
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
-- **階段**：5 待部署
-- **下一步**：QA 在合併後的 main 重跑 A1、A2，通過就結案
+- **階段**：已完成
+- **下一步**：無。產品功能沒有改變，這次沒有部署，隨下一份需求一起上線
 - **退回次數**：0／3
 - **分支**：`req/002-test-baseline`
 - **PR**：E2E [stock 10](https://github.com/justinn779/stock/pull/10)、後端 無（另有等 Josh 合併的舊 PR：[stock 7](https://github.com/justinn779/stock/pull/7)、[stock-backend 2](https://github.com/justinn779/stock-backend/pull/2)）
@@ -35,4 +35,5 @@
 - 2026-12-15 QA 第 1 次測試通過（報告 510bf94）。PM 試算合併：stock PR 7、10 與 stock-backend PR 2 都沒有衝突，但合併後的測試沒有跑過。派 Back 打包部署檔
 - 2026-12-15 Back 打包部署檔完成，等 Josh 審核②
 - 2026-12-15 Josh 合併三個 PR（stock main 9789ec9、stock-backend main 043d7ed），派 QA 做合併後確認
+- 2026-12-15 QA 合併後確認通過（65fc8bf），結案
 - 2026-12-15 001 拆分 repo 只剩「GitHub Pages 部署」未驗證，等 Josh 下次打標籤部署時確認
