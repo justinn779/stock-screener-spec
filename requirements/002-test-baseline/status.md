@@ -3,12 +3,12 @@
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
 - **階段**：5 待部署
-- **下一步**：Back 用 QA 測過的 jar 打包部署檔，PM 核對後通知 Josh（審核②）
+- **下一步**：等 Josh 審核②：合併三個 PR，並決定要不要部署（產品功能沒有改變）
 - **退回次數**：0／3
 - **分支**：`req/002-test-baseline`
 - **PR**：E2E [stock 10](https://github.com/justinn779/stock/pull/10)、後端 無（另有等 Josh 合併的舊 PR：[stock 7](https://github.com/justinn779/stock/pull/7)、[stock-backend 2](https://github.com/justinn779/stock-backend/pull/2)）
 - **目前的 jar SHA-256**：`CB41C63A2E17257EF36C263EB2890EA5FD9B7EB74D2A1BFC89835E40C5E40DA2`（前端 3bfe06f、後端 738b85c）
-- **部署檔**：無
+- **部署檔**：`stock-backend/release/stock-002-738b85c.zip`（migration 0 個）
 
 ## 團隊視窗
 
@@ -33,4 +33,5 @@
 - 2026-12-15 Front 本次無工作；派 Back 打包
 - 2026-12-15 SA 更新文件（bea264b），Back 打包完成，派 QA
 - 2026-12-15 QA 第 1 次測試通過（報告 510bf94）。PM 試算合併：stock PR 7、10 與 stock-backend PR 2 都沒有衝突，但合併後的測試沒有跑過。派 Back 打包部署檔
+- 2026-12-15 Back 打包部署檔完成，等 Josh 審核②
 - 2026-12-15 001 拆分 repo 只剩「GitHub Pages 部署」未驗證，等 Josh 下次打標籤部署時確認
