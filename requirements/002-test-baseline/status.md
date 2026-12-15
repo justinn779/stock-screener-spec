@@ -1,0 +1,32 @@
+# 002 補齊測試基礎：進度
+
+<!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
+
+- **階段**：2 SA 拆工作
+- **下一步**：SA 寫 front.md、back.md，完成後回報 PM
+- **退回次數**：0／3
+- **分支**：`req/002-test-baseline`
+- **PR**：前端 無、後端 無（另有等 Josh 合併的舊 PR：[stock 7](https://github.com/justinn779/stock/pull/7)、[stock-backend 2](https://github.com/justinn779/stock-backend/pull/2)）
+- **目前的 jar SHA-256**：無
+- **部署檔**：無
+
+## 團隊視窗
+
+| 角色 | session id |
+| --- | --- |
+| PM | `local_1749478e-37f4-49f8-8312-9f1d3e1e9740` |
+| SA | `local_6f2b2328-bf72-4e65-b757-9f6efb546423` |
+| Front | `local_c87c2014-b34e-4ca9-a03b-a91639dbab83` |
+| Back | `local_2808a55e-581e-46b3-a780-692cbb1f8ce9` |
+| QA | `local_09d569a7-6f2e-471e-b5f4-deadd24950c4` |
+
+## 模型
+
+| 日期 | 角色 | 模型 | 理由 |
+| --- | --- | --- | --- |
+| 2026-12-15 | SA、Front、Back、QA | sonnet | 一般的測試與拆工作，沒有 API 或資料表改動 |
+
+## 紀錄
+
+- 2026-12-15 Josh 同意 PM 的建議並授權 PM 決定其餘事項，spec 改寫成新格式並確認，派工給 SA
+- 2026-12-15 001 拆分 repo 只剩「GitHub Pages 部署」未驗證，等 Josh 下次打標籤部署時確認

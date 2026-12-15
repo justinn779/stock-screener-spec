@@ -15,6 +15,13 @@
 
 ---
 
+## 2026-12-15 002 的 E2E 改在 QA 的 Docker 環境驗收，舊測試 PR 直接合併
+
+- **決定**：E2E 冒煙測試改對 `qa-env.ps1` 啟動的 jar（含 React）執行，這次不放進 GitHub CI；評分卡顯示「尚無資料」也算通過；stock PR 7 與 stock-backend PR 2 由 Josh 直接合併，不搬到 `req/` 分支。
+- **原因**：QA 環境就是要部署的那個 jar，但每次從空資料庫開始，外部資料不保證抓得到；PR 7 要改 `.github/`，而 `req/` 分支的路徑檢查不允許。
+- **相關**：`requirements/002-test-baseline/spec.md`。
+- **核准人**：Josh
+
 ## 2026-12-15 團隊流程改版：SA 獨立，人工審核點剩兩個
 
 - **決定**：依「開發 agent 團隊流程圖」改版。角色為 PM、SA、Front、Back、QA；取消 G1～G5 關卡，只保留「確認 spec」和「正式部署」兩個人工審核點。QA 不通過寫 `Fix.md` 退回，退回 3 次後仍不通過就由 PM 停下來通知 Josh。
