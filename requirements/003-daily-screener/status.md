@@ -3,7 +3,7 @@
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
 - **階段**：4 測試 <!-- 1 檢查 spec／2 SA 拆工作／3 開發／4 測試／5 待部署／已完成／卡住 -->
-- **下一步**：今晚 22:47 PM 派 QA 用同一個 jar 驗 A1、A2 的真實來源部分（明早 09:00 前完成）；通過後請 Back 打包部署檔
+- **下一步**：QA 正在驗 A1、A2 的真實來源部分（12-15 23:22 派工，明早 09:00 前完成）；通過後請 Back 打包部署檔
 - **退回次數**：0／3
 - **分支**：`req/003-daily-screener`
 - **PR**：前端 [stock 12](https://github.com/justinn779/stock/pull/12)、後端 [stock-backend 4](https://github.com/justinn779/stock-backend/pull/4)
