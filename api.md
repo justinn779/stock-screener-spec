@@ -71,7 +71,7 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 | `strategyVersion` | string \| null | |
 | `scannedCount` | number | 當日有收盤價的普通股檔數（上市＋上櫃） |
 | `scannedByMarket` | `{ "TWSE": number, "TPEX": number }` | 各市場檔數 |
-| `eligibleCount` | number | 通過成交金額與歷史天數條件的檔數 |
+| `eligibleCount` | number | 當日有成交，且通過成交金額與歷史天數條件的檔數 |
 | `long`、`short` | `Signal[]` | 各 0～5 檔，依 `rank` 排序 |
 | `lastRun` | `{ status, dataDate, finishedAt }` \| null | 最近一次執行的狀態，用來顯示「資料更新失敗」 |
 | `disclaimer` | string | 警語，網頁與推播共用同一句 |
