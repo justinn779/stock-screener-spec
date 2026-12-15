@@ -69,7 +69,7 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 | `dataDate` | date \| null | 清單的資料日。從未完成過時為 `null`，兩個清單為空陣列，仍回 200 |
 | `completedAt` | datetime \| null | 清單產生時間 |
 | `strategyVersion` | string \| null | |
-| `scannedCount` | number | 當日有收盤價的普通股檔數（上市＋上櫃） |
+| `scannedCount` | number | 當日有收盤價的普通股檔數（上市＋上櫃），不含存託憑證（91 開頭） |
 | `scannedByMarket` | `{ "TWSE": number, "TPEX": number }` | 各市場檔數 |
 | `eligibleCount` | number | 當日有成交，且通過成交金額與歷史天數條件的檔數 |
 | `long`、`short` | `Signal[]` | 各 0～5 檔，依 `rank` 排序 |
