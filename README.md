@@ -1,14 +1,29 @@
 # stock-spec
 
-台美股洗價/評分/回測/智慧單通知原型系統——**規格與決策** repo。
+台美股洗價／評分／回測／智慧單通知原型的**規格與交接文件**，也是開發團隊的唯一事實來源。
 
-2026-12-10 從 [stock](https://github.com/justinn779/stock) repo 拆分出來，
-git 歷史用 `git filter-repo` 完整保留（原本在 `spec/` 子資料夾，現在在這個
-repo 的根目錄）。這個 repo 是 Agent Teams 的「唯一事實來源」：規格書
-（`requirements/`）、API 合約（`api.md`）、決策紀錄（`decisions.md`）、
-關卡設定（`gates.yml`）都放這裡；GitHub Issues 與 Projects 看板也以這個
-repo 為主。
+- [stock](https://github.com/justinn779/stock)：前端，以及團隊設定（`CLAUDE.md`、`.claude/`）
+- [stock-backend](https://github.com/justinn779/stock-backend)：後端、打包、測試環境
 
-相關 repo：
-- [stock](https://github.com/justinn779/stock)：前端、GitHub Pages 部署
-- [stock-backend](https://github.com/justinn779/stock-backend)：後端、Render 部署
+## 內容
+
+| 位置 | 內容 | 誰寫 |
+| --- | --- | --- |
+| `requirements/<編號>-<簡述>/spec.md` | 需求 | Josh、PM |
+| 　　〃　　`front.md`、`back.md` | 前後端各自的工作 | SA |
+| 　　〃　　`Fix.md`、`qa-report.md`、`evidence/` | 退回修正、測試報告、截圖 | QA |
+| 　　〃　　`status.md` | 進度、退回次數、使用的模型 | PM |
+| `api.md` | API 合約 | SA |
+| `decisions.md` | 重要決定與原因 | PM |
+| `templates/` | 上面各文件的範本 | |
+
+`requirements/001-*.md`、`002-*.md` 是舊流程留下的單檔規格。
+
+## 新增一份需求
+
+1. 複製 `templates/spec.md` 到 `requirements/<下一個編號>-<英文簡述>/spec.md` 並填寫。
+2. 在 `stock` repo 啟動團隊，告訴 PM 編號。
+
+人工審核點只有兩個：**確認 spec**、**手動部署**。
+
+這個 repo 是公開的，不要寫入個資、公司內部資訊或金鑰。

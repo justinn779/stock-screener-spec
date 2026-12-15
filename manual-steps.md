@@ -1,5 +1,7 @@
 # 手動步驟清單（Agent Teams 建置後，Josh 要做的事）
 
+> 2026-12-15 起流程已改版（見 `decisions.md`），這份是舊流程建置時的紀錄。Docker Desktop 已安裝。
+
 這些事情 agent 不會嘗試繞過，整理成清單交給你自己操作。
 
 ## 1. Render 後台
