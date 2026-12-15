@@ -1,5 +1,23 @@
 # 002 補齊測試基礎：測試報告
 
+## 合併後確認（2026-12-15）：通過
+
+三個 PR（stock-backend 2、stock 7、stock 10）合併後，在最新 `main` 上用獨立 clone 重跑。
+
+- 前端 commit：`9789ec9`　後端 commit：`043d7ed`
+
+| 驗收條件 | 結果 | 說明 |
+| --- | --- | --- |
+| A1 | 通過 | `./mvnw.cmd test`：12 個測試全部通過（`ScoringServiceTest` 5、`QuoteWashingServiceTest` 6、context 載入 1） |
+| A2 | 通過 | `npm ci`、`npm run lint`（8 個 warning、沒有 error）、`npm run build`、`npm test`（2 個檔案、4 個案例）全部 exit 0；`pr-check.yml` 執行 `npm test` |
+| A3～A7 | 未重跑 | 產品程式碼沒有變，沿用第 1 次測試的結果（見下） |
+
+**E2E 不重跑的依據**（相對第 1 次測試的 `3bfe06f`／`738b85c`）：
+
+- 後端只新增兩個測試檔。
+- 前端新增測試檔、`tests/e2e/`、測試用 devDependencies，並改了 `vite.config.ts`（`test` 設定）、`tsconfig.app.json`（型別）、`pr-check.yml`。
+- 新舊兩版各自執行 `npm run build` 和 `npm run build:jar`（打包進 jar 用的），產出逐檔比對完全相同。
+
 ## 第 1 次測試（2026-12-15）：通過
 
 - jar SHA-256：`CB41C63A2E17257EF36C263EB2890EA5FD9B7EB74D2A1BFC89835E40C5E40DA2`
