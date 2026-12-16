@@ -155,7 +155,7 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 | POST | `/api/strategy/active` | body `{ "version": string }` | 管理 | 200 `StrategyOverview`；查無版本回 404 `VERSION_NOT_FOUND` |
 | POST | `/api/strategy/auto-update` | body `{ "enabled": boolean }` | 管理 | 200 `StrategyOverview` |
 | GET | `/api/strategy/tuning-runs` | query `limit`（預設 12，1～50） | 無 | 200 `TuningRun[]`，新到舊 |
-| POST | `/api/strategy/tuning-runs` | 無 body | 觸發 | 202 `TuningRun`（已開始或正在執行）；200（這個資料日已完成）；409 `SCREENER_PRIORITY`（每日選股時段或正在執行，稍後再試） |
+| POST | `/api/strategy/tuning-runs` | 無 body | 觸發 | 202 `TuningRun`（已開始或正在執行）；200（這個資料日已完成，不管目前版本是否改變都不重跑）；409 `SCREENER_PRIORITY`（每日選股時段或正在執行，稍後再試） |
 | GET | `/api/strategy/tuning-runs/{id}` | path | 觸發 | 200 `TuningRun`；404 `RUN_NOT_FOUND` |
 | GET | `/api/strategy/tuning-runs/{id}/trades` | query `subject`、`dataDate`（選填）、`page`（預設 0）、`size`（預設 200，上限 1000） | 觸發 | 200 `TradePage`；只有最近一次完成的執行有資料，其他回 404 `TRADES_NOT_FOUND` |
 
