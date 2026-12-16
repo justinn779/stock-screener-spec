@@ -2,13 +2,13 @@
 
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
-- **階段**：4 測試 <!-- 1 檢查 spec／2 SA 拆工作／3 開發／4 測試／5 待部署／已完成／卡住 -->
-- **下一步**：Back 用同一個 jar 打包部署檔，PM 核對後交給 Josh 審核、合併與部署
+- **階段**：5 待部署 <!-- 1 檢查 spec／2 SA 拆工作／3 開發／4 測試／5 待部署／已完成／卡住 -->
+- **下一步**：等 Josh 設定憑證、備份、合併 PR 並部署；部署後 PM 確認線上版本與當晚 22:07 的第一次執行
 - **退回次數**：1／3
 - **分支**：`req/003-daily-screener`
 - **PR**：前端 [stock 12](https://github.com/justinn779/stock/pull/12)、後端 [stock-backend 4](https://github.com/justinn779/stock-backend/pull/4)
 - **目前的 jar SHA-256**：`913EB8AEDCEEEF93477B3BE55E5A4732754C8FC4CF2CBA8E556ABD2692B1C5ED`（前端 113eb06、後端 a9e942f）
-- **部署檔**：無
+- **部署檔**：`stock-backend/release/stock-003-a9e942f.zip`（SHA-256 `8576E9F23358E370FC9AC8E4611BE9D698136FE4B8FAE0AEFCD32E16085DBE90`）
 
 ## 模型
 
@@ -21,6 +21,7 @@
 
 ## 紀錄
 
+- 2026-12-16 部署檔完成，PM 核對過 app.jar 和 QA 測過的相同。PM 另外發現標籤部署目前不能用：(1) RENDER_DEPLOY_HOOK_URL 只設在 stock，stock-backend 沒有；(2) stock 的 github-pages 環境只允許 main 分支，標籤會被擋。這次改用手動方式：Render 後台 Manual Deploy、GitHub Actions 在 main 執行 Deploy frontend。Render 會從 main 的原始碼重新建置，不是直接使用這個 jar
 - 2026-12-16 QA 第 2 次驗收通過（報告 bf3869a），A1～A12 全部通過；真實來源在 512 MB 限制下 29 分鐘完成，記憶體最高 344 MiB。備註不處理、留到 004：篩選等待重試時，同時按網頁「更新」會卡到重試結束。尚未驗證、部署後要確認：Render 主機能不能連到證交所與櫃買中心、GitHub 排程、真正的 Telegram
 - 2026-12-16 Back 修正完成（a9e942f），76 項測試與 CI 通過，00:30 重新打包。Back 自測 512 MB 限制下完整 180 天最高 360 MB，沒有 OOM。每日篩選的重試改為 6 次、共撐 310 秒。完成的回報沒有送到 PM，延到 08:19 才派 QA 重測
 - 2026-12-16 QA 真實來源測試不通過，第 1 次退回 Back（Fix.md 1-1、1-2）；A2 通過，A1 不通過。PM 決定：(1) 存託憑證用代號判斷，普通股是 1～9 開頭的四位數字且不是 91 開頭；PM 查過官方資料，12/15 上市、上櫃 91 開頭的全部是存託憑證。(2) 連線失敗改為間隔拉長的重試，不要 1 分鐘內用完。(3) 重測時要在 512 MB 限制下跑完整的 180 天補歷史，因為 Render 只有 512 MB，這次未設上限時最高用到 665 MiB
