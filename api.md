@@ -1,4 +1,6 @@
-# API 合約 — v1
+# API 合約 — v2
+
+> **v2（2026-12-16，需求 004）**：新增「策略（Strategy）」。既有端點的路徑、參數和格式都不變，只有篩選清單的 `shortScore`、`dimensions` 在非 v1 版本時改依該版本計算。
 
 > **v1（2026-12-15，需求 003）**：新增「每日訊號篩選（Screener）」；`GET /api/scoring/{code}` 的回應新增 `dataDate`。
 > 其他端點的路徑、參數和回應格式都不變。台股三個 `/run` 端點只改資料來源，見「已知的合約現況」。
@@ -49,7 +51,7 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 
 - 日期是台北時間的 `YYYY-MM-DD`；時間點是含時區的 ISO 8601，例如 `2026-12-14T22:15:03+08:00`；盤中時間是 `HH:mm`。
 - 百分比欄位（`…Pct`、`…Rate`）的單位是 %，例如 `1.25` 代表 1.25%。沒有值一律是 `null`，不省略欄位。
-- `direction`：`LONG`（偏多）、`SHORT`（偏空）。`strategyVersion`：字串，003 固定為 `"v1"`。
+- `direction`：`LONG`（偏多）、`SHORT`（偏空）。`strategyVersion`：字串，例如 `"v1"`，見「策略」。
 - 錯誤回應一律是 `{ "code": string, "message": string }`。參數錯誤回 400 `INVALID_PARAMETER`。`message` 不含內部細節。
 
 | Method | Path | 參數 | 回應 |
@@ -88,8 +90,8 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 | `exchange` | `"TWSE"` \| `"TPEX"` | 上市或上櫃 |
 | `direction` | string | |
 | `close` | number | 資料日收盤價 |
-| `shortScore`、`midScore` | number | 與 `/api/scoring` 同一資料日的 SHORT、MID 分數相同 |
-| `dimensions` | `DimensionScore[]` | 短期的四個面向：`dimension`、`score`、`rationale`，格式同 `StandardScoreDto` |
+| `shortScore`、`midScore` | number | `midScore` 與 `/api/scoring` 同一資料日的 MID 相同。`shortScore` 依清單的策略版本計算，只有 `v1` 保證和 `/api/scoring` 的 SHORT 相同 |
+| `dimensions` | `DimensionScore[]` | 短期的四個面向：`dimension`、`score`、`rationale`，格式同 `StandardScoreDto`，技術面依清單的策略版本計算 |
 | `expectedMovePct` | number | 預計漲跌幅，永遠是正數，方向看 `direction` |
 
 ### PredictionPage
@@ -142,6 +144,89 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 | `failedSource` | string \| null | 尚未公布或失敗的來源代號，例如 `TPEX_INSTITUTIONAL` |
 | `notification` | string | `PENDING`、`SENT`、`FAILED`、`SKIPPED`（沒有設定 Bot 或沒有訂閱者） |
 | `startedAt`、`finishedAt` | datetime \| null | |
+
+## 策略（Strategy，v2 新增）
+
+日期、百分比、`null`、錯誤格式的規則和「每日訊號篩選」相同。
+
+| Method | Path | 參數 | 憑證 | 回應 |
+| --- | --- | --- | --- | --- |
+| GET | `/api/strategy` | 無 | 無 | 200 `StrategyOverview` |
+| POST | `/api/strategy/active` | body `{ "version": string }` | 管理 | 200 `StrategyOverview`；查無版本回 404 `VERSION_NOT_FOUND` |
+| POST | `/api/strategy/auto-update` | body `{ "enabled": boolean }` | 管理 | 200 `StrategyOverview` |
+| GET | `/api/strategy/tuning-runs` | query `limit`（預設 12，1～50） | 無 | 200 `TuningRun[]`，新到舊 |
+| POST | `/api/strategy/tuning-runs` | 無 body | 觸發 | 202 `TuningRun`（已開始或正在執行）；200（這個資料日已完成）；409 `SCREENER_PRIORITY`（每日選股時段或正在執行，稍後再試） |
+| GET | `/api/strategy/tuning-runs/{id}` | path | 觸發 | 200 `TuningRun`；404 `RUN_NOT_FOUND` |
+| GET | `/api/strategy/tuning-runs/{id}/trades` | query `subject`、`dataDate`（選填）、`page`（預設 0）、`size`（預設 200，上限 1000） | 觸發 | 200 `TradePage`；只有最近一次完成的執行有資料，其他回 404 `TRADES_NOT_FOUND` |
+
+憑證一律用 `Authorization: Bearer <token>`。**管理憑證和觸發憑證不同，不能互相代替。** 沒帶、錯誤、用錯種類，或伺服器沒有設定，都回 401 `UNAUTHORIZED`，不做任何變更。
+
+選擇已經啟用的版本、把開關設成目前的值，都回 200 並且不新增紀錄。變更從下一份清單開始生效，不改動已發布的清單。
+
+### StrategyOverview
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `activeVersion` | string | 目前版本 |
+| `autoUpdateEnabled` | boolean | 關閉時，自動更換和自動退回都停用 |
+| `versions` | `StrategyVersion[]` | 全部版本，新到舊 |
+| `disclaimer` | string | 警語 |
+
+`StrategyVersion`：
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `version` | string | |
+| `basedOn` | string \| null | 從哪一版調整而來，`v1` 為 `null` |
+| `changeSummary` | string \| null | 改了什麼，例如「MACD 權重 2 → 3」 |
+| `params` | `StrategyParams` | |
+| `activations` | `{ activatedAt, deactivatedAt, source, previousVersion }[]` | 啟用紀錄，新到舊；目前啟用中的 `deactivatedAt` 為 `null`。`source`：`INITIAL`、`AUTO_ADOPT`、`AUTO_ROLLBACK`、`MANUAL` |
+| `backtest` | `{ runId, dataDate, full: BacktestStats, validation: BacktestStats, notes: string[] }` \| null | 這個版本最近一次的回測。還沒有時為 `null` |
+| `live` | `Stats` | 實際結果，等於 `GET /api/screener/performance?strategyVersion=…` 的 `summary` |
+
+`StrategyParams`：`rsiWeight`、`macdWeight`、`ma5Weight`（技術面內的相對權重，0～4 的整數）、`technicalWeight`、`chipWeight`、`entryThreshold`，全部是 number。
+
+### BacktestStats
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `from`、`to` | date | 第一個和最後一個選股日 |
+| `lastOutcomeDate` | date | 最後一個選股日的結果日 |
+| `signalDays` | number | 選股日數 |
+| `trades` | number | 成功＋失敗＋未達 |
+| `success`、`failed`、`missed`、`excluded` | number | `excluded` 是下一個交易日沒有成交、不計入的檔數 |
+| `successRate` | number \| null | 用日線判斷並考慮停損。和 `Stats.successRate`（分鐘線）算法不同 |
+| `avgNetReturnPct` | number \| null | 扣除成本後的單筆平均報酬，可能是負數 |
+| `maxDrawdownPct` | number | 最大回撤，正數 |
+| `controlSuccessRate`、`controlAvgNetReturnPct` | number \| null | 對照組，規則相同，可以直接比較 |
+| `controlSample` | number | 對照組檔數合計 |
+
+### TuningRun
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `id` | number | |
+| `dataDate` | date \| null | 使用的最近一個交易日。還沒有任何完整資料時為 `null` |
+| `status` | string | `RUNNING`、`COMPLETED`、`INTERRUPTED`（讓給每日選股或服務重啟，可再觸發）、`FAILED` |
+| `step` | string | 進度，例如 `BACKFILL 210/430`、`BACKTEST 300/1980` |
+| `decision` | string \| null | 完成後才有：`ADOPTED`、`KEPT_NO_BETTER_CANDIDATE`、`KEPT_CHECK_FAILED`、`KEPT_AUTO_UPDATE_OFF`、`KEPT_CHANGED_DURING_RUN`、`INSUFFICIENT_DATA` |
+| `adoptedVersion` | string \| null | `ADOPTED` 時的新版本 |
+| `candidatesTested` | number | 調整期測試的候選數 |
+| `current` | `Evaluation` \| null | 執行開始時的版本 |
+| `candidate` | `Evaluation` \| null | 調整期平均報酬最高的候選。沒有任何候選達到最低筆數時為 `null` |
+| `checks` | `{ code, passed, candidateValue, referenceValue }[]` | 依序是 `NET_RETURN`、`BEATS_CONTROL`、`DRAWDOWN`、`MIN_TRADES`。沒有進入驗證時為空陣列 |
+| `settings` | object | 實際使用的設定：`backtestDays`、`validationDays`、`minTuningTrades`、`minValidationTrades`、`costPct` |
+| `notes` | string[] | 回測限制的說明，直接顯示 |
+| `message` | string \| null | 失敗或中斷的簡短原因，不含內部細節 |
+| `startedAt`、`finishedAt` | datetime \| null | |
+
+`Evaluation`：`{ version: string | null, params, changeSummary: string | null, tuning: BacktestStats, validation: BacktestStats | null, full: BacktestStats | null }`。候選的 `version` 是 `null`，換上後的版本看 `adoptedVersion`。目前版本完成後三種期間都有；候選沒有進入驗證時，`validation` 和 `full` 是 `null`。
+
+### TradePage
+
+`{ items: Trade[], page, size, totalItems, totalPages }`，依 `subject`、`dataDate`、`direction`（先 `LONG`）、`rank` 排序，涵蓋完整的回測期間。
+
+`Trade`：`subject`（`CURRENT`、`CANDIDATE`）、`dataDate`、`direction`、`rank`、`code`、`shortScore`、`midScore`、`expectedMovePct`、`outcomeDate`、`status`（`SUCCESS`、`FAILED`、`MISSED`、`EXCLUDED`）、`open`、`targetPrice`、`stopPrice`、`high`、`low`、`close`、`netReturnPct`。`EXCLUDED` 時價格與報酬為 `null`。
 
 ## 技術線圖／歷史價格（Price）
 
@@ -223,4 +308,4 @@ Base path：`/api/smart-order`
 - 大部分 `/api/*/run` 端點是「觸發抓取並回傳結果」，語義上更像 POST，但目前全部用 GET 實作（方便瀏覽器直接呼叫測試）。v1 如果要改成語義正確的 POST，屬於破壞性變更，需要走合約變更流程並同步改前端 `api.ts`。
 - `/api/recommendations`、`/api/signals/run` 目前寫死只抓 TW 市場，沒有 market 參數；美股目前靠 `/api/scoring/{code}?market=US` 走評分引擎取得建議，沒有走 `Recommendation`/訊號引擎這條路徑。
 - 003 起，台股的 `/api/price/run`、`/api/chip/run`、`/api/fundamental/run` 和每日篩選共用同一份「指定日期」的全市場資料。回應仍只包含自選股，格式不變。
-- 沒有統一的錯誤回應格式（`/api/screener/*` 除外）（大部分端點直接丟例外由 Spring 預設處理，少數用 `ResponseEntity.notFound()`），v1 可以考慮統一成一致的錯誤 DTO。
+- 沒有統一的錯誤回應格式（`/api/screener/*`、`/api/strategy*` 除外）（大部分端點直接丟例外由 Spring 預設處理，少數用 `ResponseEntity.notFound()`），v1 可以考慮統一成一致的錯誤 DTO。
