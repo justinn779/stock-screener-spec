@@ -3,7 +3,7 @@
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
 - **階段**：5 待部署 <!-- 1 檢查 spec／2 SA 拆工作／3 開發／4 測試／5 待部署／已完成／卡住 -->
-- **下一步**：等 Josh 設定憑證、備份、合併 PR 並部署；部署後 PM 確認線上版本與當晚 22:07 的第一次執行
+- **下一步**：已上線。PM 確認今晚（12-16）22:07 起的第一次執行：憑證、Render 連證交所與櫃買中心、補歷史、Telegram；成功後結案
 - **退回次數**：1／3
 - **分支**：`req/003-daily-screener`
 - **PR**：前端 [stock 12](https://github.com/justinn779/stock/pull/12)、後端 [stock-backend 4](https://github.com/justinn779/stock-backend/pull/4)
@@ -21,6 +21,7 @@
 
 ## 紀錄
 
+- 2026-12-16 正式上線。Josh 明確授權 PM 只在這次代為合併與部署，並同意略過 PR 12 的審核要求（Josh 不能審核自己開的 PR）；防護設定沒有更動，之後仍由 Josh 合併與部署。憑證與資料庫備份由 Josh 完成，PM 確認備份可讀取。後端 main 0e1aa14、前端 main cf67380，內容與 QA 測過的 a9e942f、113eb06 相同。檢查結果：V16 已套用、自選股 5 檔都在、評分正常、沒有憑證時觸發回 401、網頁出現新區塊
 - 2026-12-16 部署檔完成，PM 核對過 app.jar 和 QA 測過的相同。PM 另外發現標籤部署目前不能用：(1) RENDER_DEPLOY_HOOK_URL 只設在 stock，stock-backend 沒有；(2) stock 的 github-pages 環境只允許 main 分支，標籤會被擋。這次改用手動方式：Render 後台 Manual Deploy、GitHub Actions 在 main 執行 Deploy frontend。Render 會從 main 的原始碼重新建置，不是直接使用這個 jar
 - 2026-12-16 QA 第 2 次驗收通過（報告 bf3869a），A1～A12 全部通過；真實來源在 512 MB 限制下 29 分鐘完成，記憶體最高 344 MiB。備註不處理、留到 004：篩選等待重試時，同時按網頁「更新」會卡到重試結束。尚未驗證、部署後要確認：Render 主機能不能連到證交所與櫃買中心、GitHub 排程、真正的 Telegram
 - 2026-12-16 Back 修正完成（a9e942f），76 項測試與 CI 通過，00:30 重新打包。Back 自測 512 MB 限制下完整 180 天最高 360 MB，沒有 OOM。每日篩選的重試改為 6 次、共撐 310 秒。完成的回報沒有送到 PM，延到 08:19 才派 QA 重測
