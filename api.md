@@ -1,4 +1,6 @@
-# API 合約 — v2
+# API 合約 — v3
+
+> **v3（2026-12-21，需求 007）**：新增「我的策略（My Strategy）」。既有端點全部不變。分三份上線，表格的「份」是哪一份提供。
 
 > **v2（2026-12-16，需求 004）**：新增「策略（Strategy）」。既有端點的路徑、參數和格式都不變，只有篩選清單的 `shortScore`、`dimensions` 在非 v1 版本時改依該版本計算。
 
@@ -228,6 +230,136 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 
 `Trade`：`subject`（`CURRENT`、`CANDIDATE`）、`dataDate`、`direction`、`rank`、`code`、`shortScore`、`midScore`、`expectedMovePct`、`outcomeDate`、`status`（`SUCCESS`、`FAILED`、`MISSED`、`EXCLUDED`）、`open`、`targetPrice`、`stopPrice`、`high`、`low`、`close`、`netReturnPct`。`EXCLUDED` 時價格與報酬為 `null`。
 
+## 我的策略（My Strategy，v3 新增）
+
+使用者自己的策略：試算過去一年，以及取得今天的選股。後端不儲存使用者的策略，也不影響「策略」和每日選股。
+日期、百分比、`null`、錯誤格式的規則和「每日訊號篩選」相同。金額單位是新台幣元。Base path：`/api/my-strategy`
+
+| 份 | Method | Path | 參數 | 憑證 | 回應 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | POST | `/trials` | body `{ principal, strategy: StrategyInput }` | 無 | 200 `Trial`（已有結果）；202 `Trial`（排隊或計算中） |
+| 1 | GET | `/trials/{id}` | path | 無 | 200 `Trial`；404 `TRIAL_NOT_FOUND`（不存在或已過期，重新 POST） |
+| 1 | GET | `/trials/{id}/trades` | query `page`（預設 0）、`size`（預設 50，上限 500） | 無 | 200 `TrialTradePage`；404 同上 |
+| 1 | POST | `/snapshot-runs` | 無 body | 觸發 | 202 `SnapshotRun`（已開始或正在執行）；200（不需要執行）；409 `SCREENER_PRIORITY` |
+| 1 | GET | `/snapshot-runs/{id}` | path | 觸發 | 200 `SnapshotRun`；404 `RUN_NOT_FOUND` |
+| 2 | GET | `/options` | 無 | 無 | 200 `Options` |
+| 3 | POST | `/picks` | body `{ strategy: StrategyInput }` | 無 | 200 `Picks` |
+| 3 | GET | `/templates` | 無 | 無 | 200 `TemplateList` |
+| 3 | POST | `/templates` | body `{ templates: TemplateInput[] }`，0～5 份，整份取代 | 管理 | 200 `TemplateList` |
+
+錯誤：
+
+| 狀態 | `code` | 說明 |
+| --- | --- | --- |
+| 400 | `INVALID_PARAMETER` | 多一個欄位 `field`，例如 `strategy.exit.maxHoldingDays`，沒有對應欄位時為 `null`。`message` 說明怎麼改，可以直接顯示 |
+| 409 | `SCREENER_PRIORITY` | 每日選股或每週調整執行中，只影響 `POST /trials` 和 `/snapshot-runs` |
+| 429 | `RATE_LIMITED`、`TRIAL_BUSY` | 次數過多；排隊已滿。都有 `Retry-After` 標頭（秒） |
+| 503 | `DATA_NOT_READY` | 資料還沒補齊，影響 `/trials`、`/picks` |
+
+### StrategyInput
+
+前端存在瀏覽器的也是這個格式。全部欄位必填，沒有值用 `null`。不認得的欄位回 400。
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `score.rsiWeight`、`macdWeight`、`ma5Weight` | integer | 0～4，不能全部是 0 |
+| `score.technicalWeight` | number | 0～0.80，間隔 0.05。籌碼面 = 0.80 − 這個值 |
+| `score.entryThreshold` | number | 0.05～0.75，間隔 0.05 |
+| `direction` | string | `LONG`、`SHORT`、`BOTH` |
+| `conditions.logic` | string | `AND`、`OR` |
+| `conditions.items` | `{ indicatorKey, operator, value: number }[]` | 0～5 個。`operator`：`GT`、`GTE`、`LT`、`LTE` |
+| `exit.takeProfit`、`exit.stopLoss` | `{ mode, value }` \| null | `null` 是關閉。`mode`：`PCT`（停利 0.5～100、停損 0.5～50，%）、`ATR`（近 14 日平均波動的倍數，0.1～10） |
+| `exit.maxHoldingDays` | integer | 1～60 個交易日，買進當天是第 1 天 |
+| `exit.scoreWeakens` | boolean | 評分轉弱就賣出 |
+| `exit.conditionsFail` | boolean | 進場條件不再成立就賣出。沒有條件時必須是 `false` |
+| `allocation.mode` | string | `EQUAL`、`SCORE_WEIGHTED`、`FIXED` |
+| `allocation.amountPerStock` | integer \| null | 只有 `FIXED` 需要，1,000 以上，不能超過投入金額。其他必須是 `null` |
+| `allocation.maxPositions` | integer | 1～20 |
+| `picksPerDirection` | integer | 每個方向每天最多選幾檔，1～10，預設 5 |
+| `skipLimitLocked` | boolean | 漲跌停鎖死視為無法成交，預設 `true` |
+
+`principal`：integer，10,000～100,000,000。
+
+### Trial
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `id` | string | 相同的策略、金額、資料日會得到相同的編號 |
+| `status` | string | `QUEUED`、`RUNNING`、`COMPLETED`、`INTERRUPTED`（讓給每日選股，可重送）、`FAILED` |
+| `queueAhead` | number \| null | 前面還有幾個，只有 `QUEUED` 有值 |
+| `dataDate` | date | 使用到哪一個交易日的資料 |
+| `principal` | number | |
+| `strategy` | `StrategyInput` | |
+| `result` | `TrialResult` \| null | 只有 `COMPLETED` 有值 |
+| `message` | string \| null | 中斷或失敗的簡短原因 |
+
+`TrialResult`：
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `from`、`to` | date | 第一個選股日、最後一個計算損益的交易日 |
+| `finalValue`、`returnPct` | number | 期末金額、報酬率 |
+| `closedTrades`、`openTrades` | number | 已賣出的筆數、期末仍持有的檔數 |
+| `successRate`、`avgNetReturnPct` | number \| null | 只計算已賣出的。`successRate` 是扣除成本後賺錢的比例，和 `BacktestStats.successRate` 不同 |
+| `maxDrawdownPct`、`maxDrawdownAmount` | number | 從先前最高點下跌最多的百分比與金額，正數。兩者各自取最大值 |
+| `exitCounts` | `{ TAKE_PROFIT, STOP_LOSS, MAX_HOLDING, SCORE_WEAK, CONDITION_FAILED, DELISTED }` | 各種賣出原因的筆數 |
+| `skipped` | `{ noTrade, limitLocked, noCash }` | 選到但沒有買進的次數 |
+| `benchmark` | `{ name, finalValue, returnPct, maxDrawdownPct }` | 同期大盤，含股利 |
+| `daily` | `{ date, value, benchmarkValue }[]` | 每日總資產，由舊到新。第一筆是 `from`，等於投入金額 |
+| `conclusion` | string | 一句白話結論 |
+| `reminders` | `{ code, message }[]` | 解讀提醒，至少一則。`ONE_YEAR_ONLY`（一定有）、`NO_TRADES`、`FEW_TRADES`（已賣出少於 30 筆）、`BELOW_MARKET`、`SHORT_SELLING`、`OPEN_POSITIONS` |
+| `notes` | string[] | 計算方式的限制 |
+| `settings` | object | 實際使用的 `trialDays`、`costPct` |
+| `disclaimer` | string | 警語 |
+
+### TrialTradePage
+
+`{ items: TrialTrade[], page, size, totalItems, totalPages }`，依 `dataDate`、`rank`、`direction`（先 `LONG`）排序。包含沒有成交和仍持有的。
+
+`TrialTrade`：
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `dataDate`、`direction`、`rank`、`code`、`name`、`shortScore`、`midScore` | | 選出當天的資料 |
+| `status` | string | `CLOSED`、`OPEN`、`NO_TRADE`（隔天沒有成交）、`LIMIT_LOCKED`、`NO_CASH` |
+| `entryDate`、`entryPrice`、`shares`、`amount` | date、number \| null | 沒有買進時為 `null` |
+| `targetPrice`、`stopPrice` | number \| null | 買進時的價格，關閉時為 `null` |
+| `exitDate`、`exitPrice`、`exitReason` | \| null | 仍持有時為 `null`。`exitPrice` 是市場上的實際價格 |
+| `adjustmentFactor` | number \| null | 持有期間除權息等的累計還原係數，沒有事件是 1 |
+| `holdingDays` | number \| null | |
+| `netReturnPct`、`profit` | number \| null | 扣除成本、含股利。仍持有的用最後收盤價計算 |
+
+已經持有，或已達最多檔數而沒有買的，不會列出。
+
+### Picks
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `dataDate` | date | |
+| `eligibleCount` | number | 符合資格的檔數 |
+| `long`、`short` | `Pick[]` | 沒有選的方向是空陣列 |
+| `notes` | string[] | 說明為什麼可能和每日選股不同 |
+| `disclaimer` | string | |
+
+`Pick`：`rank`、`code`、`name`、`market`（`"TW"`）、`exchange`、`direction`、`close`、`shortScore`、`midScore`、`technicalScore`、`chipScore`、`conditionValues`（`{ indicatorKey, value: number | null }[]`，依條件的順序）。基本面與總經當作 0，所以同一檔的 `shortScore` 可能和 `Signal` 不同。
+
+### Options
+
+`{ defaults: { principal, strategy }, ranges: { field, min, max, step }[], indicators: Indicator[], maxConditions, operators: string[] }`。`ranges.field` 和錯誤回應的 `field` 寫法相同；停利停損因單位而不同，寫成 `strategy.exit.takeProfit.PCT`。
+`Indicator`：`{ key, group, label, unit: string | null, description, min: number | null, max: number | null, step }`。`group`：`CHIP`、`SCORE`、`PRICE`、`TECHNICAL`。
+
+### TemplateList
+
+`{ dataDate: date | null, principals: number[], templates: Template[], benchmark, disclaimer }`
+
+- `Template`：`{ id, name, tagline, horizon: "SHORT" | "MID", strategy: StrategyInput, validation: { from, to, summary }, results: { principal, result: TrialResult }[] }`，依匯入的順序。`results` 在還沒算好時是空陣列。
+- `benchmark`：`{ name, returnPct, daily: { date, returnPct }[] }` \| null，沒有範本時也提供。
+- `TemplateInput`：`Template` 去掉 `results`。`id` 是小寫英數與 `-`，最多 40 字；`name` 最多 20 字；`tagline` 最多 60 字；`strategy.direction` 必須是 `LONG`。
+
+### SnapshotRun
+
+`{ id, dataDate, status, step, message, startedAt, finishedAt }`。`status`：`RUNNING`、`COMPLETED`、`INTERRUPTED`、`FAILED`。
+
 ## 技術線圖／歷史價格（Price）
 
 | Method | Path | 參數 | 回應 |
@@ -308,4 +440,4 @@ Base path：`/api/smart-order`
 - 大部分 `/api/*/run` 端點是「觸發抓取並回傳結果」，語義上更像 POST，但目前全部用 GET 實作（方便瀏覽器直接呼叫測試）。v1 如果要改成語義正確的 POST，屬於破壞性變更，需要走合約變更流程並同步改前端 `api.ts`。
 - `/api/recommendations`、`/api/signals/run` 目前寫死只抓 TW 市場，沒有 market 參數；美股目前靠 `/api/scoring/{code}?market=US` 走評分引擎取得建議，沒有走 `Recommendation`/訊號引擎這條路徑。
 - 003 起，台股的 `/api/price/run`、`/api/chip/run`、`/api/fundamental/run` 和每日篩選共用同一份「指定日期」的全市場資料。回應仍只包含自選股，格式不變。
-- 沒有統一的錯誤回應格式（`/api/screener/*`、`/api/strategy*` 除外）（大部分端點直接丟例外由 Spring 預設處理，少數用 `ResponseEntity.notFound()`），v1 可以考慮統一成一致的錯誤 DTO。
+- 沒有統一的錯誤回應格式（`/api/screener/*`、`/api/strategy*`、`/api/my-strategy/*` 除外）（大部分端點直接丟例外由 Spring 預設處理，少數用 `ResponseEntity.notFound()`），v1 可以考慮統一成一致的錯誤 DTO。
