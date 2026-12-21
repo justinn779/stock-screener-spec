@@ -307,7 +307,7 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 | `benchmark` | `{ name, finalValue, returnPct, maxDrawdownPct }` | 同期大盤，含股利 |
 | `daily` | `{ date, value, benchmarkValue }[]` | 每日總資產，由舊到新。第一筆是 `from`，等於投入金額 |
 | `conclusion` | string | 一句白話結論 |
-| `reminders` | `{ code, message }[]` | 解讀提醒，至少一則。`ONE_YEAR_ONLY`（一定有）、`NO_TRADES`、`FEW_TRADES`（已賣出少於 30 筆）、`BELOW_MARKET`、`SHORT_SELLING`、`OPEN_POSITIONS` |
+| `reminders` | `{ code, message }[]` | 解讀提醒，至少一則。`ONE_YEAR_ONLY`（一定有）、`RAW_INDICATORS`（一定有，說明分割或大幅除權後指標會失真）、`NO_TRADES`、`FEW_TRADES`（已賣出少於 30 筆）、`BELOW_MARKET`、`SHORT_SELLING`、`OPEN_POSITIONS` |
 | `notes` | string[] | 計算方式的限制 |
 | `settings` | object | 實際使用的 `trialDays`、`costPct` |
 | `disclaimer` | string | 警語 |
