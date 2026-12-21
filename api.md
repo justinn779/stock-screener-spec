@@ -1,4 +1,6 @@
-# API 合約 — v3
+# API 合約 — v4
+
+> **v4（2026-12-21，需求 010）**：「即時報價」改用單一來源的成交價，新增漲跌、狀態等欄位，移除 `confidence`、`sourceCount`、`maxDeviationPct`；智慧單的 `notifyStatus` 新增 `SKIPPED`。**010 比 v3 的 007 先上線。**
 
 > **v3（2026-12-21，需求 007）**：新增「我的策略（My Strategy）」。既有端點全部不變。分三份上線，表格的「份」是哪一份提供。
 
@@ -23,13 +25,29 @@
 | POST | `/api/symbols` | body `{code, market, nameZh, nameEn}` | `TrackedSymbolDto` |
 | DELETE | `/api/symbols/{market}/{code}` | path | 204 No Content |
 
-## 即時報價（Quotes）／洗價
+## 即時報價（Quotes，v4 修改）
 
 | Method | Path | 參數 | 回應 |
 | --- | --- | --- | --- |
-| GET | `/api/quotes` | query `market`（選填） | `List<QuoteSummaryDto>` |
-| GET | `/api/quotes/{symbol}/history` | path `symbol` | `List<QuoteSummaryDto>`（最近 50 筆，時間升序） |
-| GET | `/api/ingestion/run` | 無 | `IngestResult`（觸發多來源洗價抓取） |
+| GET | `/api/quotes` | query `market`（選填） | `Quote[]`，每檔追蹤中的股票都有一筆。立刻回傳現有資料，需要時在背景補抓 |
+| GET | `/api/quotes/{symbol}/history` | path `symbol` | `{ ts, price }[]`，最近 50 筆，時間升序，不含 v4 之前的資料 |
+| GET | `/api/ingestion/run` | 無 | `Quote[]`。等抓取完成才回傳；10 秒內抓過就直接回傳 |
+
+`Quote`（所有欄位都會出現，沒有值是 `null`；時間點與百分比的格式同「每日訊號篩選」）：
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `symbol`、`market`、`nameZh`、`nameEn` | | 和 v3 相同 |
+| `price` | number \| null | 一個來源的最近成交價，或最近收盤價。不取平均 |
+| `change`、`changePct` | number \| null | 和 `referencePrice` 相比，四捨五入到 4 位 |
+| `referencePrice` | number \| null | 比較基準 |
+| `referenceType` | string \| null | `EXCHANGE`（交易所當天的基準價，除權息日已調整）、`PREVIOUS_CLOSE`（前一交易日收盤價。美股都是這個；台股代表拿不到基準價） |
+| `tradeDate` | date \| null | 價格屬於哪一個交易日（當地日期） |
+| `ts` | datetime \| null | 成交時間。只有日線收盤價時是 `null`。v3 以前是後端合併的時間 |
+| `fetchedAt` | datetime \| null | 後端最近一次成功抓到這一檔的時間 |
+| `source` | string \| null | `FUGLE`、`TWSE_MIS`、`YAHOO`、`ALPACA`、`DAILY_CLOSE` |
+| `checkSource`、`deviationPct` | string、number \| null | 用來檢查的來源，以及和它的差異（正數）。沒有可以比較的就是 `null` |
+| `status` | string | `OK`；`STALE`（可能過期）；`MISMATCH`（來源差異超過 2%，價格仍是主要來源的）；`CLOSED`（收盤價，日期看 `tradeDate`）；`NO_DATA`（沒有價格） |
 
 ## 建議／訊號引擎
 
@@ -432,6 +450,8 @@ Base path：`/api/smart-order`
 | DELETE | `/rules/{id}` | path | 204 No Content |
 | GET | `/triggers` | query `ruleId`（選填） | `List<SmartOrderTriggerLogDto>`（最近 50 筆，或指定 rule 的紀錄） |
 | GET | `/telegram/status` | 無 | `TelegramStatusDto`（Bot 是否已設定、是否有訂閱者、訂閱數） |
+
+v4：`SmartOrderTriggerLogDto.notifyStatus` 新增 `SKIPPED`，代表報價過期或來源不一致，所以沒有判斷，原因在 `errorMessage`。
 
 `SaveRuleRequest` 欄位：`name`、`scope`、`market`、`code`、`active`、`eodConditions`（隔日條件陣列）、`intradayConditions`（即時條件陣列）、`conditionLogic`（AND/OR）、`maxNotificationsPerDay`。
 
