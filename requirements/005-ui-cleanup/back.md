@@ -31,6 +31,8 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Back。只改顯示文字�
   - 新增：舊的 `change_summary`、`candidate_change` 讀出來是新名稱
   - 新增：條件通知訊息的標題與兩種階段名稱。目前沒有這部分的測試
 
+`[智慧單]` 和「階段：隔日／即時」兩列，006 會先改（見 [006 back.md](../006-alert-reliability/back.md) BE6），005 開工時確認已經是新名稱即可。
+
 以上以 `origin/req/004-strategy-tuning` 搜尋得到。開工時請用舊名稱再搜尋一次 `src/main` 和 `src/test`，004 之後的修正可能有新增。
 
 ## 不用改的
