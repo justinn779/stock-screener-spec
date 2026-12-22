@@ -3,7 +3,7 @@
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
 - **階段**：4 測試
-- **下一步**：QA 驗收；通過後問 Josh 同意上線
+- **下一步**：12/23 8:00 後 QA 從 qa-report.md 草稿接續（004 剩 6 案、console、010／006 測試）；通過後問 Josh 同意上線；之後 007-2 開工
 - **退回次數**：0／3
 - **分支**：`req/005-ui-cleanup`（從含 010、006 的 main 開）
 - **PR**：前端 https://github.com/justinn779/stock/pull/18 、後端 https://github.com/justinn779/stock-backend/pull/8
@@ -23,3 +23,4 @@
 - 2026-12-21 Josh 同意 spec：三個主分頁、理由點開才看、「智慧單」連同 Telegram 改名為「條件通知」。PM 另外加入平板寬度左右捲動的修正（QA 在 004 驗收時發現，003 就有）
 - 2026-12-22 派 Front 開工（團隊設定 v3 第一份需求：清空 Front 對話、先讀 docs/frontend-brief.md）
 - 2026-12-22 Josh 看過畫面同意。Front、Back 完成，Back 打包後直接交給 QA（v3 直接交接）
+- 2026-12-22 16:50 收工：QA 到目前沒發現產品問題（A1～A5、A7、003 回歸通過，004 回歸 11/12，失敗 1 案是測試沒先切分頁，已改未重跑）。evidence/preview/ 的截圖是 Front 產生、尚未 commit
