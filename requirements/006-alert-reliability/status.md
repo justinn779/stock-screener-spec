@@ -2,12 +2,12 @@
 
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
-- **階段**：3 開發（等 010 合併） <!-- 1 檢查 spec／2 SA 拆工作／3 開發／4 測試／5 待部署／已完成／卡住 -->
-- **下一步**：010 合併後從 origin/main 開 req/006-alert-reliability，派 Back（主要）與 Front
+- **階段**：4 測試
+- **下一步**：QA 驗收；通過後問 Josh 同意上線（連同團隊設定 v3 分支 req/team-v3）
 - **退回次數**：0／3
 - **分支**：`req/006-alert-reliability`（尚未建立，010 合併後從 main 開）
-- **PR**：無
-- **目前的 jar SHA-256**：無
+- **PR**：前端 https://github.com/justinn779/stock/pull/15 、後端 https://github.com/justinn779/stock-backend/pull/7
+- **目前的 jar SHA-256**：9FD27146080C25F76DF7B3909918C702172CE245945C4BC18F0FF6F0FF918F1D（後端 3de17d3、前端 e92a426）
 - **部署檔**：無
 
 ## 模型
@@ -21,3 +21,4 @@
 - 2026-12-22 Josh 確認 spec（照草稿）；F4 保持清醒的方式 Josh 想先看 Render 以外的方案
 - 2026-12-22 F4 決定：後端每 10 分鐘自己呼叫自己（24 小時，Render 免費 750 小時剛好夠一個服務），GitHub 排程開盤前備援。Vercel、Oracle、外部喚醒服務都不採用；上線後仍常漏通知再考慮 Render Starter（約 US$7／月，付費前要再問 Josh）
 - 2026-12-22 SA 拆完（52985d3、39a2fb7，api.md v5）。PM 同意新增休市日資料表（V19），超出 spec「只加欄位」的寫法，但不改既有資料，是修正週一、休市日判斷所必需
+- 2026-12-22 Front、Back 完成並打包，派 QA。PM 追加：新增自選股／規則時立刻抓那一檔（010 的 90 秒延遲）、喚醒 workflow 沒設網址時用預設網址
