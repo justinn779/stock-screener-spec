@@ -2,8 +2,8 @@
 
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
-- **階段**：4 測試
-- **下一步**：QA 驗收；通過後問 Josh 同意上線（連同團隊設定 v3 分支 req/team-v3）
+- **階段**：5 待上線
+- **下一步**：PM 用 Chrome 部署（Josh 2026-12-22 同意，只限這次，不備份；含團隊設定 PR 17）；上線後 A4 抽查
 - **退回次數**：0／3
 - **分支**：`req/006-alert-reliability`（尚未建立，010 合併後從 main 開）
 - **PR**：前端 https://github.com/justinn779/stock/pull/15 、後端 https://github.com/justinn779/stock-backend/pull/7
@@ -24,3 +24,4 @@
 - 2026-12-22 SA 拆完（52985d3、39a2fb7，api.md v5）。PM 同意新增休市日資料表（V19），超出 spec「只加欄位」的寫法，但不改既有資料，是修正週一、休市日判斷所必需
 - 2026-12-22 Front、Back 完成並打包，派 QA。PM 追加：新增自選股／規則時立刻抓那一檔（010 的 90 秒延遲）、喚醒 workflow 沒設網址時用預設網址
 - 2026-12-22 Back 在 006 分支加了後端專案簡介（ce57914，只有文件）。待辦：美股休市日每年要手動新增 migration，每年 12 月提醒一次（下次 2027-12）
+- 2026-12-22 QA 第 1 次驗收通過（6ce56e1）。Josh 同意 PM 用 Chrome 部署 006（stock-backend PR 7、stock PR 15）與團隊設定 v3（stock PR 17），不備份
