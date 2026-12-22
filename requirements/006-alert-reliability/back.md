@@ -28,7 +28,7 @@ spec 列的 6 個原因，對到程式是這些：
 
 ## BE1 交易日行事曆
 
-- 新增 `market_holiday`（`market`、`date`、`note`），V19 匯入 2026、2027 年台股與美股的全日休市日（台股依證交所公告，美股依 NYSE 公告；2027 年台股還沒公告就先不匯入）。
+- 新增 `market_holiday`（`market`、`holiday_date`、`note`），V19 匯入 2026、2027 年台股與美股的全日休市日（台股依證交所公告，美股依 NYSE 公告）。
 - 台股每天從證交所 OpenAPI 的休市日資料更新一次（網址可設定），失敗就沿用表裡的資料。
 - `MarketHoursService` 的盤中判斷加上休市日：台股 09:00～13:30（台北），美股 09:30～16:00（紐約，`America/New_York` 自動處理夏令、冬令）。`lastClosedWeekday` 也略過休市日。
 - 新增「某市場某日的下一個交易日」。
@@ -93,7 +93,7 @@ spec 列的 6 個原因，對到程式是這些：
 **GitHub 排程備援**（放在 `stock-backend` 的 `.github/workflows/`，不是部署 workflow）
 
 - 台股開盤前：台北週一到週五 08:40（PM 說約 08:50；GitHub 的排程常延遲 5～15 分鐘，所以提早）。美股開盤前：台北週一到週五 21:10 和 22:10 各一次（夏令、冬令各對一次，多呼叫一次沒有影響）。GitHub 的 cron 用 UTC，也可能延遲幾分鐘，所以提早 20 分鐘。
-- 呼叫 `/api/health/wake`，冷啟動約 1 分鐘，逾時設 120 秒，失敗重試 3 次。網址用 repository variable，不寫死。
+- 呼叫 `/api/health/wake`，冷啟動約 1 分鐘，逾時設 120 秒，失敗重試 3 次。網址用 repository variable `BACKEND_URL`，沒設時見「PM 追加」(3)。
 - 也可以手動執行（`workflow_dispatch`），QA 和上線抽查用。
 
 **已知限制**
@@ -117,6 +117,13 @@ spec 列的 6 個原因，對到程式是這些：
 - 不認得的指標代碼（例如舊規則用了已刪除的指標）寫「未知條件」，仍不輸出代碼。
 - 用到報價的盤中通知，最後加一行報價時間與來源（台北時間）。
 - 標題【條件通知】、階段「盤後條件」「盤中條件」採用 005 的名稱，所以 [005 back.md](../005-ui-cleanup/back.md) BE1 的這兩列會由 006 先做。`IndicatorKey` 的「綜合評分」改名仍留給 005。
+
+## PM 追加（2026-12-22，Back 已實作，見 stock-backend PR 7）
+
+1. 新增自選股、新增或修改啟用中的個股規則時，立刻在背景抓那一檔一次，不等下一輪。
+2. 新增或修改的規則，在下一次喚醒（最多約 10 分鐘）就用最近一個交易日的收盤資料判斷，不等下一次 15:15 或 06:45。修改規則時清掉 `eod_judged_date`，讓它重新判斷。
+3. GitHub 喚醒 workflow 沒設 `vars.BACKEND_URL` 時，預設呼叫 `https://stockwash-backend.onrender.com`。
+4. 休市日資料表的日期欄位名稱是 `holiday_date`，並匯入 2027 年台股休市日。
 
 ## QA 驗收建議（A3、A4）
 
