@@ -1,7 +1,7 @@
 # 010 進度
 
 - **階段**：已上線（2026-12-22）
-- **下一步**：A6 上線後抽查（台股 12/22 盤中由 QA 跑；美股待台北 22:30 後，時間待定）
+- **下一步**：無。美股盤中抽查改由 006 上線後的條件通知最後檢查時間間接確認
 - **PR**：前端 justinn779/stock#14、後端 justinn779/stock-backend#6
 - **目前的 jar SHA-256**：`60661D4733F353CB705BFCC060B8A8371DDB4652108B6144BFCA87D67BEDF929`（前端 10cd53c、後端 f0ba816）
 - **分支**：`req/010-quote-accuracy`
@@ -18,3 +18,4 @@
 - 2026-12-21 Josh 同意先修報價，005 和團隊設定 v3 往後延。派 Back 查原因（只查，不改程式）
 - 2026-12-22 QA 第 1 次驗收通過（jar C164CAD6…，後端 e8170f0、前端 f13180f 含測試修正）。後端 CI 一次因下載 Maven 失敗，重跑通過。Josh 同意由 PM 用 Chrome 部署、不備份；並請 PM 補自選股供 A6
 - 2026-12-22 10:50 PM 用 Chrome 部署：合併 stock-backend PR 6（abc9308）、stock PR 14（略過審核要求）、Render 部署 Live、前端 workflow 成功。線上 /api/quotes 回傳 source、status、referenceType 等新欄位，/api/strategy、/api/screener/signals 200。自選股補到台股 5 檔、美股 5 檔。觀察：網頁新增股票後短時間仍顯示昨天的報價（標示過期），重新整理後正確，請 QA 確認
+- 2026-12-22 Josh 決定美股 A6 改核對前一晚收盤價（AAPL、NVDA、MSFT、TSLA 已與 Yahoo 收盤一致），不在晚上抽查盤中。新增自選股後要等約 90 秒才有今天報價，PM 決定併入 006 由 Back 修（新增時立刻抓那一檔）
