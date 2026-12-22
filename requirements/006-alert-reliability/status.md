@@ -2,8 +2,8 @@
 
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
-- **階段**：5 待上線
-- **下一步**：PM 用 Chrome 部署（Josh 2026-12-22 同意，只限這次，不備份；含團隊設定 PR 17）；上線後 A4 抽查
+- **階段**：已上線（2026-12-22）
+- **下一步**：A4 上線後抽查（線上目前沒有條件規則，要 Josh 建一條才看得到最後檢查時間）；一週後看 Render 使用時數
 - **退回次數**：0／3
 - **分支**：`req/006-alert-reliability`（尚未建立，010 合併後從 main 開）
 - **PR**：前端 https://github.com/justinn779/stock/pull/15 、後端 https://github.com/justinn779/stock-backend/pull/7
@@ -25,3 +25,4 @@
 - 2026-12-22 Front、Back 完成並打包，派 QA。PM 追加：新增自選股／規則時立刻抓那一檔（010 的 90 秒延遲）、喚醒 workflow 沒設網址時用預設網址
 - 2026-12-22 Back 在 006 分支加了後端專案簡介（ce57914，只有文件）。待辦：美股休市日每年要手動新增 migration，每年 12 月提醒一次（下次 2027-12）
 - 2026-12-22 QA 第 1 次驗收通過（6ce56e1）。Josh 同意 PM 用 Chrome 部署 006（stock-backend PR 7、stock PR 15）與團隊設定 v3（stock PR 17），不備份
+- 2026-12-22 14:05 PM 用 Chrome 部署：合併 stock-backend PR 7、stock PR 15、stock PR 17（團隊設定 v3），Render 部署、前端 workflow 成功。/api/health/wake 200（0.5 秒），/api/quotes、/api/screener/signals、/api/strategy、/api/smart-order/rules 200。線上規則清單為空
