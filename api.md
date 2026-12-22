@@ -473,7 +473,7 @@ v4：`SmartOrderTriggerLogDto.notifyStatus` 新增 `SKIPPED`，代表報價過�
 
 | Method | Path | 參數 | 回應 |
 | --- | --- | --- | --- |
-| GET | `/api/health/wake` | 無 | `{ status: "OK", twOpen: boolean, usOpen: boolean }`。立刻回傳；盤中時在背景抓報價並檢查條件，錯過的收盤判斷會補做。給外部定時呼叫用，不需要驗證 |
+| GET | `/api/health/wake` | 無 | `{ status: "OK", twOpen: boolean, usOpen: boolean }`。立刻回傳；盤中時在背景抓報價並檢查條件，錯過的收盤判斷會補做。後端每 10 分鐘呼叫自己一次，GitHub 排程在開盤前備援，不需要驗證 |
 
 ## 已知的合約現況（刻意記錄，供 v1 改善時參考）
 
