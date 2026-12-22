@@ -1,7 +1,7 @@
 # 005 前端頁面整理：後端
 
 SA 依已確認的 [spec.md](spec.md) 拆出，交給 Back。只改顯示文字，[api.md](../../api.md) 的路徑、欄位和格式都不變。
-**等 PM 派工後才開工**，分支 `req/005-ui-cleanup` 從 004 合併後的 `origin/main` 開。名稱以 [front.md](front.md) 的改名對照表為準。
+**等 PM 派工後才開工**，分支 `req/005-ui-cleanup` 從 010 合併後的 `origin/main` 開。名稱以 [front.md](front.md) 的改名對照表為準。
 
 ## 工作項目
 
@@ -18,12 +18,15 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Back。只改顯示文字�
 | `SmartOrderSchedulerService.buildMessage` | 階段：隔日／即時 | 階段：盤後條件／盤中條件 |
 | `TelegramNotifierService` | 之後智慧單條件成立時會從這裡通知你 | 之後條件通知的條件成立時會從這裡通知你 |
 
+- [ ] **BE5**（F8／A7）`ScreenerNotifier` 的每日清單推播，在【今日清單】那一行的下一行加上固定文字「過去一年回測為虧損，僅供觀察」，放在掃描檔數之前。不加 API，也不依回測結果切換
+  - 縮短理由時不能把這一行刪掉
+  - 「來源更新失敗」等既有的 `warning` 照舊放在最後，兩者不要合併
 - [ ] **BE2**（F3／A2）改網頁直接顯示的後端文字：
   - `IndicatorKey` 的 12 個「綜合評分：…」改成「本檔評分：…」。列舉名稱（例如 `SCORE_TECHNICAL_SHORT`）不能改，已存的規則用它對應
   - `CandidateGenerator` 的「進榜門檻」改成「入選最低分數」
 - [ ] **BE3**（F3／A2）已經存進資料庫的「進榜門檻」在讀取時換成新名稱。位置是 `strategy_version.change_summary` 和調整紀錄的 `candidate_change`，分別由 `StrategyStore`、`TuningRunStore` 讀出。在這兩處替換，網頁和 Telegram 就會一起生效，不需要 migration
 - [ ] **BE4**（A2）更新和新增測試：
-  - `ScreenerNotifierTest`：推播全文
+  - `ScreenerNotifierTest`：推播全文，含成績警示；最長的情況下警示仍在
   - `TuningRulesTest`：5 處「進榜門檻」
   - 新增：舊的 `change_summary`、`candidate_change` 讀出來是新名稱
   - 新增：條件通知訊息的標題與兩種階段名稱。目前沒有這部分的測試
@@ -38,7 +41,7 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Back。只改顯示文字�
 
 ## 資料需求
 
-無。不加 migration，也不改寫既有資料。
+無。成績警示是固定文字。不加 migration，也不改寫既有資料。
 
 ## 使用的 API
 
