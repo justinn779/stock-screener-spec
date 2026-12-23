@@ -1,0 +1,15 @@
+007-2＋3 QA 2026-12-23，jar B0889CD9877B…（固定資料環境），POST /api/my-strategy/trials 的 400 回應（name：message（field））
+持有 61 天：strategy.exit.maxHoldingDays 要在 1～60 之間，目前是 61（field strategy.exit.maxHoldingDays）
+投入 5,000：principal 要在 10000～100000000 之間，目前是 5000（field principal）
+不認得的欄位：不認得的欄位 strategy.extra，請刪除（field strategy.extra）
+每檔金額超過投入：每檔金額不能超過投入金額 100000 元（field strategy.allocation.amountPerStock）
+比重全 0：RSI、MACD、均線的比重不能全部是 0，至少要有一項大於 0（field strategy.score.rsiWeight）
+沒有條件卻要條件不再成立：沒有設定進場條件時，不能打開「條件不再成立就賣出」（field strategy.exit.conditionsFail）
+停利 0.1%：停利幅度要在 0.5%～100% 之間，目前是 0.1（field strategy.exit.takeProfit.value）
+
+畫面（我的策略，後端回上面的 400 時）顯示的錯誤文字和 message 相同，所以前三則在畫面上會出現欄位代號：
+畫面（持有 61 天）：strategy.exit.maxHoldingDays 要在 1～60 之間，目前是 61
+畫面（投入 5,000）：principal 要在 10000～100000000 之間，目前是 5000
+畫面（不認得的欄位）：不認得的欄位 strategy.extra，請刪除
+前端自己的欄位檢查訊息（持有 61、投入 5000、比重全 0）都是中文，沒有代號。
+同類的完整清單見 007-1-invalid.txt（還有 amountPerStock、maxPositions、conditions.items[0].operator）。
