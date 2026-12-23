@@ -24,3 +24,4 @@
 - 2026-12-23 007-2 前端完成（stock PR 19 draft，2748485，base 暫為 req/005-ui-cleanup），Josh 看過畫面同意繼續。後端 PR 10（BE10）、007-3 後端 PR 11 完成。全部待命，等 QA 驗完 005（CPU 不足，開發暫停建置與測試）
 - 2026-12-23 007-1 jar 打包（FB2B5327…A84D，前端 e7f3428、後端 cf206de，已合併 main），QA 排在 006 修正之後。007-2 前端接真實 options 驗證通過。待處理：stock 路徑權限檢查不允許 req/* 改 docs/frontend-brief.md，和 v3「簡介跟程式一起進 PR」衝突；暫時把簡介放 chore/* PR，之後統一修檢查規則（後端 repo 沒有這個限制）
 - 2026-12-23 007-3 前端完成（stock PR 21 draft，base req/007-2-my-strategy），Josh 看過畫面同意。簡介更新在 PR 20（chore）。待 QA：既有 e2e 假設第一頁是個股，總覽改成預設頁後要調整。006 修正已上線
+- 2026-12-23 007-2＋007-3 合併打包（jar D:\project\stock-backend-0073\dist\007-23\app.jar，SHA-256 B0889CD9…AA8B2；後端 req/007-3-overview 5c4e9df 含 PR 10；前端 req/007-3-overview d21195e 含 PR 19）。QA 驗完 007-1 後接著驗這個 jar
