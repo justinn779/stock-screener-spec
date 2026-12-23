@@ -2,8 +2,8 @@
 
 <!-- PM 寫。每次換階段、退回、換模型都更新；斷線後從這裡接續。 -->
 
-- **階段**：5 待上線
-- **下一步**：PM 用 Chrome 部署（Josh 12/23 授權，只限這次）
+- **階段**：已上線
+- **下一步**：無（結案）
 - **退回次數**：0／3
 - **分支**：`req/005-ui-cleanup`（從含 010、006 的 main 開）
 - **PR**：前端 https://github.com/justinn779/stock/pull/18 、後端 https://github.com/justinn779/stock-backend/pull/8
@@ -25,3 +25,4 @@
 - 2026-12-22 Josh 看過畫面同意。Front、Back 完成，Back 打包後直接交給 QA（v3 直接交接）
 - 2026-12-22 16:50 收工：QA 到目前沒發現產品問題（A1～A5、A7、003 回歸通過，004 回歸 11/12，失敗 1 案是測試沒先切分頁，已改未重跑）。evidence/preview/ 的截圖是 Front 產生、尚未 commit
 - 2026-12-23 QA 第 1 次通過（qa-report 17dfd2f），Josh 同意上線，授權 PM 用 Chrome 部署
+- 2026-12-23 12:24 已上線：stock-backend PR 8（493c8f9）、stock PR 18（e7f3428）合併；Render Live；前端 workflow 51245369728 成功。線上檢查：三個主分頁、每日選股子分頁與成績警示正常，wake／quotes／screener／smart-order API 都 200
