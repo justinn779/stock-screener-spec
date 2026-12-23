@@ -25,3 +25,4 @@
 - 2026-12-23 007-1 jar 打包（FB2B5327…A84D，前端 e7f3428、後端 cf206de，已合併 main），QA 排在 006 修正之後。007-2 前端接真實 options 驗證通過。待處理：stock 路徑權限檢查不允許 req/* 改 docs/frontend-brief.md，和 v3「簡介跟程式一起進 PR」衝突；暫時把簡介放 chore/* PR，之後統一修檢查規則（後端 repo 沒有這個限制）
 - 2026-12-23 007-3 前端完成（stock PR 21 draft，base req/007-2-my-strategy），Josh 看過畫面同意。簡介更新在 PR 20（chore）。待 QA：既有 e2e 假設第一頁是個股，總覽改成預設頁後要調整。006 修正已上線
 - 2026-12-23 007-2＋007-3 合併打包（jar D:\project\stock-backend-0073\dist\007-23\app.jar，SHA-256 B0889CD9…AA8B2；後端 req/007-3-overview 5c4e9df 含 PR 10；前端 req/007-3-overview d21195e 含 PR 19）。QA 驗完 007-1 後接著驗這個 jar
+- 2026-12-23 007-1 QA：第 2 輪 7 項失敗都是測試（推算兩處錯、worker 沒帶環境變數），修正後離線重比與後端一致；第 3 輪卡在測試時序，第 4 輪重跑。後續觀察（不擋上線）：手動 snapshot-runs 碰到自動補算正在跑時回 202 併入，平日晚上自動那次只補 1 天，使用者要等它結束再按一次；之後可請 Back 改成記住「補齊」意圖
