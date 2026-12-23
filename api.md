@@ -365,7 +365,7 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 
 ### Options
 
-`{ defaults: { principal, strategy }, ranges: { field, min, max, step }[], indicators: Indicator[], maxConditions, operators: string[] }`。`ranges.field` 和錯誤回應的 `field` 寫法相同；停利停損因單位而不同，寫成 `strategy.exit.takeProfit.PCT`。
+`{ defaults: { principal, strategy }, ranges: { field, min, max, step }[], indicators: Indicator[], maxConditions, operators: string[] }`。`ranges.field` 和錯誤回應的 `field` 寫法相同，只有停利停損例外：`ranges` 因單位不同而分開，寫成 `strategy.exit.takeProfit.PCT`、`strategy.exit.takeProfit.ATR`（停損是 `stopLoss`）；400 錯誤回應的 `field` 則是 `strategy.exit.takeProfit.value`、`strategy.exit.stopLoss.value`。
 `Indicator`：`{ key, group, label, unit: string | null, description, min: number | null, max: number | null, step }`。`group`：`CHIP`、`SCORE`、`PRICE`、`TECHNICAL`。
 
 ### TemplateList
