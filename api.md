@@ -346,7 +346,7 @@ v1 新增欄位 `dataDate`（`YYYY-MM-DD` 或 `null`）：這次計算用到的�
 | `targetPrice`、`stopPrice` | number \| null | 買進時的價格，關閉時為 `null` |
 | `exitDate`、`exitPrice`、`exitReason` | \| null | 仍持有時為 `null`。`exitPrice` 是市場上的實際價格 |
 | `adjustmentFactor` | number \| null | 持有期間除權息等的累計還原係數，沒有事件是 1 |
-| `holdingDays` | number \| null | |
+| `holdingDays` | number \| null | 賣出日交易日位置 − 買進日位置 + 1；買進當天與賣出當天都算（含開盤賣出、停牌日）。只影響明細與平均持有天數，最長持有天數的觸發另外於每日收盤判斷，設 1 天即買進當天收盤賣出 |
 | `netReturnPct`、`profit` | number \| null | 扣除成本、含股利。仍持有的用最後收盤價計算 |
 
 已經持有，或已達最多檔數而沒有買的，不會列出。
