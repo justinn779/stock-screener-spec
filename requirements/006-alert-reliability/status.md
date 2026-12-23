@@ -27,3 +27,4 @@
 - 2026-12-22 QA 第 1 次驗收通過（6ce56e1）。Josh 同意 PM 用 Chrome 部署 006（stock-backend PR 7、stock PR 15）與團隊設定 v3（stock PR 17），不備份
 - 2026-12-22 14:05 PM 用 Chrome 部署：合併 stock-backend PR 7、stock PR 15、stock PR 17（團隊設定 v3），Render 部署、前端 workflow 成功。/api/health/wake 200（0.5 秒），/api/quotes、/api/screener/signals、/api/strategy、/api/smart-order/rules 200。線上規則清單為空
 - 2026-12-23 發現並修正重複通知競態：喚醒和排程同時進來時，盤中檢查可能排兩次、多發一則 Telegram（機率低）。stock-backend PR 12（req/006-dup-alert-fix，1273289），含 8 執行緒×300 輪重現測試。計畫：005 上線後，以 main＋此修正打包，QA 跑 006 回歸後上線（要再取得 Josh 同意）
+- 2026-12-23 13:28 重複通知修正已上線：QA 通過（a698126，jar 10FD351B…），Josh 同意，PM 用 Chrome 合併 stock-backend PR 13（d287183）、Render Live；wake／quotes／screener／smart-order API 都 200。PR 12 已關閉
