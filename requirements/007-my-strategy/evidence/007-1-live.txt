@@ -1,0 +1,16 @@
+13:21:17 環境就緒，記憶體 272MiB / 512MiB
+13:21:17 觸發每日選股 202 {"id":1,"dataDate":"2026-12-22","status":"RUNNING","step":"STARTING","failedSource":null,"notification":"PENDING","startedAt":"2026-12-22T22:07:00+08:00","finishedAt":null}
+13:56:55 每日選股 COMPLETED（35.6 分）
+14:22:03 快照完成到可試算：25.1 分；第一次試算 202 QUEUED
+14:22:05 第一次試算 COMPLETED：2.14 秒（含載入），dataDate 2026-12-22
+14:22:05 v1：2026-11-24～2026-12-22，已賣出 200、平均 -0.731%、成功率 40.0%、期末 86284774（-13.72%），大盤 加權股價報酬指數（含股利） -3.49%
+14:22:05 結論：投入 100,000,000 元，一年後變成 86,284,774 元，虧損 13.72%，比大盤少 10.23 個百分點。
+14:22:05 提醒：ONE_YEAR_ONLY、RAW_INDICATORS、BELOW_MARKET、SHORT_SELLING
+14:22:06 第二次試算（快照已在記憶體）COMPLETED：0.713 秒；期末 906772
+14:22:07 公司事件 1765 筆、快照 21 天、快照表 1832 kB、資料庫 126 MB
+14:22:08 報酬指數 277 天，2025-11-03～2026-12-22
+14:22:10 記憶體：取樣最高 398.1 MiB；現在 395.1MiB / 512MiB；OOM/重啟 false 0
+14:22:10 log ERROR/WARN 2 行
+
+2026-12-23T13:21:09.059+08:00  WARN 1 --- [stockwash-backend] [           main] tw.justin.stockwash.config.ClockConfig   : ！！！固定時間已啟用：程式認定現在是台北時間 2026-12-22T22:07。只能用在測試環境，正式環境請移除 STOCKWASH_FIXED_NOW ！！！
+2026-12-23T14:22:04.412+08:00  WARN 1 --- [stockwash-backend] [-strategy-trial] t.justin.stockwash.mystrategy.TrialData  : 還原後單日漲跌超過 11% 的有 4 筆，可能漏抓事件，前幾筆：[Suspect[code=7801, date=2026-12-21, movePct=54.57], Suspect[code=7843, date=2026-12-21, movePct=13.3], Suspect[code=7872, date=2026-12-21, movePct=22.96], Suspect[code=7801, date=2026-12-22, movePct=28.69]]

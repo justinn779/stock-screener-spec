@@ -1,0 +1,26 @@
+持有 0 天：400 strategy.exit.maxHoldingDays strategy.exit.maxHoldingDays 要在 1～60 之間，目前是 0
+持有 61 天：400 strategy.exit.maxHoldingDays strategy.exit.maxHoldingDays 要在 1～60 之間，目前是 61
+三個權重都是 0：400 strategy.score.rsiWeight RSI、MACD、均線的比重不能全部是 0，至少要有一項大於 0
+技術面比重超過 0.80：400 strategy.score.technicalWeight 技術面比重要在 0～0.8 之間，間隔 0.05，目前是 0.85
+技術面比重不是 0.05 的倍數：400 strategy.score.technicalWeight 技術面比重要在 0～0.8 之間，間隔 0.05，目前是 0.33
+入選最低分數 0.8：400 strategy.score.entryThreshold 入選最低分數要在 0.05～0.75 之間，間隔 0.05，目前是 0.8
+沒有條件卻打開條件不再成立：400 strategy.exit.conditionsFail 沒有設定進場條件時，不能打開「條件不再成立就賣出」
+固定金額沒有填：400 strategy.allocation.amountPerStock 自己設定每檔金額時，請填每檔要投入多少元（1,000 以上）
+平均分配卻填了金額：400 strategy.allocation.amountPerStock 只有「自己設定每檔金額」需要填金額，其他方式請用 null
+每檔金額超過投入金額：400 strategy.allocation.amountPerStock 每檔金額不能超過投入金額 100000 元
+每檔金額少於 1,000：400 strategy.allocation.amountPerStock strategy.allocation.amountPerStock 要在 1000～ 之間，目前是 999
+最多 21 檔：400 strategy.allocation.maxPositions strategy.allocation.maxPositions 要在 1～20 之間，目前是 21
+投入金額 9,999：400 principal principal 要在 10000～100000000 之間，目前是 9999
+投入金額超過 1 億：400 principal principal 要在 10000～100000000 之間，目前是 100000001
+停利 101%：400 strategy.exit.takeProfit.value 停利幅度要在 0.5%～100% 之間，目前是 101
+停損 51%：400 strategy.exit.stopLoss.value 停損幅度要在 0.5%～50% 之間，目前是 51
+ATR 11 倍：400 strategy.exit.stopLoss.value 停損要在近期波動的 0.1～10 倍之間，目前是 11
+運算子 EQ：400 strategy.conditions.items[0].operator strategy.conditions.items[0].operator 只能是 GT、GTE、LT、LTE
+不開放的條件（融資）：400 strategy.conditions.items[0].indicatorKey 這個條件不能用在試算，請從條件清單選擇
+不開放的條件（本益比）：400 strategy.conditions.items[0].indicatorKey 這個條件不能用在試算，請從條件清單選擇
+條件 6 個：400 strategy.conditions.items 條件最多 5 個，請刪掉 1 個
+不認得的欄位：400 strategy.extra 不認得的欄位 strategy.extra，請刪除
+少一個欄位：400 strategy.picksPerDirection 缺少欄位 strategy.picksPerDirection，沒有值請用 null
+方向打錯：400 strategy.direction strategy.direction 只能是 BOTH、LONG、SHORT
+每個方向 11 檔：400 strategy.picksPerDirection strategy.picksPerDirection 要在 1～10 之間，目前是 11
+超過 10 KB：400
