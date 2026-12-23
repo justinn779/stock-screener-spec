@@ -22,3 +22,4 @@
 - 2026-12-22 007-1 第一段完成（6ff80a6）：BE1 公司事件、BE2 報酬指數、還原係數、背景工作；V20 只新增表。未做：BE3～BE9、snapshot-runs、11% 警告。交接筆記 007-1-back-handover.md。待辦：backend-brief.md 已超過 1 萬字元（11,684），之後要精簡
 - 2026-12-23 Josh 說今明兩天額度多，要多條線並行。PM 安排：Back-2 做 007-1 收尾＋BE10（req/007-2-options）；Front 做 007-2 FE1～FE5（req/007-2-my-strategy，從 req/005-ui-cleanup 開，005 合併後 rebase）；Back 做 007-3 BE11～BE13（req/007-3-overview，從 007-1 分支開）。Docker 測試環境只有一套，順序：QA 驗 005 → Back-2 驗 V20 並打包 007-1 → QA 驗 007-1。migration：V20 Back-2，007-3 用 V21 以後
 - 2026-12-23 007-2 前端完成（stock PR 19 draft，2748485，base 暫為 req/005-ui-cleanup），Josh 看過畫面同意繼續。後端 PR 10（BE10）、007-3 後端 PR 11 完成。全部待命，等 QA 驗完 005（CPU 不足，開發暫停建置與測試）
+- 2026-12-23 007-1 jar 打包（FB2B5327…A84D，前端 e7f3428、後端 cf206de，已合併 main），QA 排在 006 修正之後。007-2 前端接真實 options 驗證通過。待處理：stock 路徑權限檢查不允許 req/* 改 docs/frontend-brief.md，和 v3「簡介跟程式一起進 PR」衝突；暫時把簡介放 chore/* PR，之後統一修檢查規則（後端 repo 沒有這個限制）
