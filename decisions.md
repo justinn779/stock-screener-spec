@@ -91,3 +91,10 @@
 - **原因**：`SETUP-PROMPT.md` 第 4.2 節明確要求：合併到 `main` 不應該自動上線，上線（G5）要由 Josh 手動打版本標籤才觸發，跟 PR 合併（G3）分開成兩個獨立的核准關卡。
 - **相關**：`.github/workflows/deploy-frontend.yml`、`.github/workflows/deploy-backend.yml`、`spec/gates.yml` 的 `G5_release`。
 - **核准人**：Josh（隱含：依 SETUP-PROMPT.md 指示直接執行，未另外確認；Render 後台關閉 Auto-Deploy、建立 Deploy Hook、設定 GitHub Secret 是手動步驟，尚未完成，見交付清單）
+
+## 2026-12-23 007 試算的持有天數定義
+
+- **決定**：交易明細的 `holdingDays` = 賣出日交易日位置 − 買進日位置 + 1，買進當天與賣出當天都算（含開盤賣出、停牌日）。只影響明細與平均持有天數；「最長持有天數」的觸發另外在每日收盤判斷，設 1 天就是買進當天收盤賣出。
+- **原因**：spec 與 back.md 只寫「買進當天算第 1 天」，沒寫開盤賣出那天算不算。QA 驗收 007-1 時發現推算與後端差 1 天；後端現況已一致套用含頭含尾，且不影響賣出時機與損益，改程式沒有好處。
+- **相關**：`requirements/007-my-strategy/back.md` 第 150 行、`api.md` 我的策略交易明細、stock-backend `TrialEngine`。
+- **核准人**：PM（一般取捨，Josh 授權 PM 決定）
