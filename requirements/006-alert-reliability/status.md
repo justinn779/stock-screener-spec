@@ -29,3 +29,4 @@
 - 2026-12-23 發現並修正重複通知競態：喚醒和排程同時進來時，盤中檢查可能排兩次、多發一則 Telegram（機率低）。stock-backend PR 12（req/006-dup-alert-fix，1273289），含 8 執行緒×300 輪重現測試。計畫：005 上線後，以 main＋此修正打包，QA 跑 006 回歸後上線（要再取得 Josh 同意）
 - 2026-12-23 13:28 重複通知修正已上線：QA 通過（a698126，jar 10FD351B…），Josh 同意，PM 用 Chrome 合併 stock-backend PR 13（d287183）、Render Live；wake／quotes／screener／smart-order API 都 200。PR 12 已關閉
 - 2026-12-24 08:50 正式環境 12/24 06:30 後停機：美股日資料（22:30Z 開始、沒有完成）在唯一的排程執行緒上同步執行，擋住自我喚醒，15 分鐘後被 Render 休眠（log 證據：最後一次喚醒 22:21Z，07:59 才冷啟動；沒有 OOM）。PM 決定以 Fix 處理：fix/keepalive-snapshot（喚醒改獨立執行緒＋007 補快照 workflow 少一行），目標今天驗完並部署
+- 2026-12-24 09:26 fix-keepalive QA 通過（3a7481b，jar E9ADE466…6EDB）。依 Josh 授權，PM 合併後端 PR 15（eba14e0）、PR 14（edc4c01），Render 部署 edc4c01 上線；log 確認新版喚醒已啟用（獨立 keep-alive 執行緒）。待確認：12/25 06:30 美股日資料期間喚醒照常、美股日資料有完成
