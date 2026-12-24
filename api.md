@@ -1,4 +1,6 @@
-# API 合約 — v5
+# API 合約 — v6
+
+> **v6（2026-12-24，需求 008）**：`SmartOrderTriggerLogDto` 新增 `ruleName`、`ruleScope`、`ruleMarket`、`ruleCode`（觸發當時的規則快照）。只加欄位。
 
 > **v5（2026-12-22，需求 006）**：智慧單 `SmartOrderRuleDto` 新增 `armedToday`、`lastCheck`；新增 `GET /api/health/wake`。
 
@@ -464,6 +466,8 @@ v5：`SmartOrderRuleDto` 新增兩個欄位，其他不變：
 | `lastCheck.result` | string | `MET`（成立）、`NOT_MET`（不成立）、`SKIPPED`（沒有判斷） |
 | `lastCheck.price`、`lastCheck.quoteTs` | number、datetime \| null | 判斷用的報價與它的成交時間；條件沒用到報價時是 `null` |
 | `lastCheck.skipReason` | string \| null | `SKIPPED` 時的原因，例如「報價已過期」「報價來源不一致」「後端剛啟動，報價更新中」「今天還沒有成交」「沒有報價」 |
+
+v6：`SmartOrderTriggerLogDto` 新增 `ruleName`、`ruleScope`、`ruleMarket`、`ruleCode`，是寫入紀錄當下從規則複製的快照，規則之後改名或刪除也不變；v6 之前的紀錄都是 `null`。
 
 v4：`SmartOrderTriggerLogDto.notifyStatus` 新增 `SKIPPED`，代表報價過期或來源不一致，所以沒有判斷，原因在 `errorMessage`。
 
