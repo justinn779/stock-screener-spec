@@ -107,7 +107,7 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Front。API 以 [api.md](.
 
 範本帶入的規則存檔後，和手動選同樣條件存的內容完全相同（A5）。規則名稱預設「{股票名稱}{範本名稱}」。
 
-白話條件（規則清單、通知紀錄、首頁都用同一個函式）：
+白話條件（規則清單、通知紀錄、首頁都用同一個函式）。以下和實作 `frontend/src/ruleText.ts`、`ruleText.test.ts` 一致（Fix 1-1 之後）：
 
 | 條件 | 預期輸出 |
 | --- | --- |
@@ -116,14 +116,31 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Front。API 以 [api.md](.
 | `PRICE_VS_MA5` `GT` `0` | 目前價站上 5 日均線（MA10 同理） |
 | `BOLL_UPPER_DIFF` `GT` `0` | 目前價突破布林上緣 |
 | `BOLL_LOWER_DIFF` `LT` `0` | 目前價跌破布林下緣 |
+| `BOLL_LOWER_DIFF` `GT` `0` | 目前價站上布林下緣 |
+| `PRICE_VS_MA20` `GT` `5` | 目前價比 20 日均線高 5 元以上 |
+| `PRICE_VS_MA20` `LT` `-5` | 目前價比 20 日均線低 5 元以上 |
+| `PRICE_VS_MA20` `GTE` `-3` | 目前價沒有比 20 日均線低超過 3 元 |
+| `PRICE_VS_MA20` `LT` `4` | 目前價沒有比 20 日均線高超過 4 元 |
+| `PRICE_VS_MA5` `EQ` `0` | 目前價剛好等於 5 日均線 |
+| `PRICE_VS_MA10` `EQ` `3` | 目前價比 10 日均線高剛好 3 元 |
+| `INDEX_VS_MA_YEAR` `LT` `-200` | 加權指數比年線低 200 點以上（月線、季線同理） |
+| `INDEX_VS_MA_MONTH` `GT` `0` | 加權指數站上月線 |
 | `PRICE_CHANGE_PCT` `GTE` `3` | 今日漲幅達 3% 以上 |
 | `PRICE_CHANGE_PCT` `LTE` `-3` | 今日跌幅達 3% 以上 |
+| `PRICE_CHANGE_PCT` `GT` `5` | 今日漲幅超過 5% |
+| `PRICE_CHANGE_PCT` `LT` `-2.5` | 今日跌幅超過 2.5% |
+| `PRICE_CHANGE_PCT` `GTE` `-1` | 今日漲跌幅達 -1% 以上 |
 | `RSI14` `GTE` `70` | RSI 達 70 以上（過熱） |
 | `RSI14` `LTE` `30` | RSI 在 30 以下（過冷） |
-| 其他 | `{目錄 label 去掉「價格：」等前綴}` + 運算子 + 值：`GT` 高於、`GTE` 達…以上、`LT` 低於、`LTE` 在…以下、`EQ` 等於。例：`PRICE_LAST` `GTE` `2200` → 目前成交價達 2200 以上 |
+| `RSI14` `GTE` `55` | RSI 達 55 以上（只有 70、30 加括號） |
+| `PRICE_LAST` `GTE` `2200` | 目前價達 2200 元以上 |
+| `PRICE_LAST` `LT` `10` | 目前價低於 10 元 |
+| `PRICE_LAST` `EQ` `10` | 目前價等於 10 元 |
+| `VOLUME_RATIO` `GTE` `2` | 成交量達近 20 日均量的 2 倍以上 |
+| 其他（沒有專用白話的指標） | `{目錄 label 去掉「技術：」等前綴}` + 運算子 + 值：`GT` 高於、`GTE` 達…以上、`LT` 低於、`LTE` 在…以下、`EQ` 等於。例：`MACD_HIST` `GT` `0` → MACD 柱狀圖高於 0 |
 | 目錄裡找不到的代碼 | 未知條件 |
 
-`PRICE_VS_MA*`、`BOLL_*` 的值不是 0 時用「其他」的規則（例：`PRICE_VS_MA20` `GT` `5` → 目前價 - MA20 高於 5）。規則多個條件時用「且」或「或」接起來（依 `conditionLogic`）。
+規則多個條件時用「，且」或「，或」接起來（依 `conditionLogic`），例：今日漲幅達 3% 以上，或今日跌幅達 3% 以上。規則清單分成「盤後：…；盤中：…」兩句。
 
 ## FE7 規則的個股搜尋全部股票
 
