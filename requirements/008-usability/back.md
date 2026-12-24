@@ -38,7 +38,7 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Back。API 以 [api.md](..
 
 | 動作 | 怎麼確認完成 | 最多等多久 |
 | --- | --- | --- |
-| 新增一條自選股以外的股票規則 | `GET /api/price/{code}`（或該檔的評分）有最近的日線；之後 `lastCheck.result` 不再因缺值永遠是 `NOT_MET` | 約 1 分鐘（背景補歷史） |
+| 新增一條自選股以外的股票規則 | `GET /api/price/{code}/history` 有最近的日線；之後 `lastCheck.result` 不再因缺值永遠是 `NOT_MET` | 約 1 分鐘（背景補歷史） |
 
 ## 資料需求
 

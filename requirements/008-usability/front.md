@@ -26,7 +26,7 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Front。API 以 [api.md](.
 | 自選股今天 | `GET /api/quotes` | 漲幅前 3、跌幅前 3（依 `changePct`，`null` 排除，漲跌 0 不算）；`status` 是 `STALE` 或 `MISMATCH` 的另外列一行提醒「報價可能過期：2330、0050」。點一檔進個股並選到它 | 沒有自選股：「還沒有自選股，用上面的搜尋加入」；全部沒有報價：「目前沒有報價」 |
 | 今天的選股 | `GET /api/screener/signals` | 偏多、偏空各前 3 檔，每檔一句理由（FE3 的組句，用該檔的 `dimensions`、方向當作傾向）。標題連到「每日選股」，點一檔開個股 | 見下表 |
 | 今天觸發的通知 | `GET /api/smart-order/triggers`、`GET /api/smart-order/rules` | 台北今天、`notifyStatus` 是 `SENT` 或 `FAILED` 的，最多 5 則，最新在上。每則：時間、規則名稱、股票、白話條件（FE6） | 沒有規則：「還沒有條件通知，建立一條」連到條件通知並打開新增表單；有規則但今天沒觸發：「今天還沒有條件成立」 |
-| 大盤與總經 | 007-3 總覽已用的大盤資料、`/api/macro`、`/api/us-macro` | 一行：加權指數與漲跌（沒有就省略）；景氣燈號；美國失業率、利差。點「看更多」展開原本的總經區塊 | 「大盤資料準備中」 |
+| 大盤與總經 | 007-3 總覽已用的大盤資料、`/api/macro/history`、`/api/macro/us/history` | 一行：加權指數與漲跌（沒有就省略）；景氣燈號；美國失業率、利差。點「看更多」展開原本的總經區塊 | 「大盤資料準備中」 |
 | 007-3 原有內容 | 不變 | 放在最後 | 不變 |
 
 「今天的選股」沒有清單時，依 `lastRun.status`：
@@ -166,7 +166,7 @@ SA 依已確認的 [spec.md](spec.md) 拆出，交給 Front。API 以 [api.md](.
 
 ## 使用的 API
 
-- `GET /api/quotes`、`/api/screener/signals`、`/api/smart-order/rules`、`/api/smart-order/triggers`、`/api/macro`、`/api/us-macro`、007-3 的大盤資料：都不變，只有 triggers 多了 v6 的欄位
+- `GET /api/quotes`、`/api/screener/signals`、`/api/smart-order/rules`、`/api/smart-order/triggers`、`/api/macro/history`、`/api/macro/us/history`、007-3 的大盤資料：都不變，只有 triggers 多了 v6 的欄位
 - `POST`／`PUT /api/smart-order/rules`：不變，`code` 本來就接受任何股票
 
 ## 平台需求
