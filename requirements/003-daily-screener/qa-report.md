@@ -1,5 +1,21 @@
 # 003 每日全市場訊號篩選：測試報告
 
+## 每日篩選自動觸發 003-self-schedule（2026-12-24）：通過（實際觸發列上線抽查）
+
+- jar SHA-256：`84F573227BE8C3A952C2CA0D101D1F5E1A8FE8C2D1F791A66FE73DAB696D164C`
+- 後端：`3b2caff`（stock-backend `req/003-self-schedule`，PR 17，CI 通過）　前端：`e39892b`（stock main）
+- 照縮短規則：觸發的時間與追蹤看單元測試；e2e 確認開關與其他排程；實際觸發由 PM 上線後看正式環境的 log
+
+| 項目 | 結果 | 說明 |
+| --- | --- | --- |
+| 【單元】ScreenerSelfSchedulerTest | 通過（CI） | 14 項和 Back 說的一致：台北時間平日 22:10／22:50／23:40 與週二～六 06:40、cron 用 Asia/Taipei、追蹤到發布、沿用 GitHub 已開始的那筆、已發布不重做、進度卡住重新觸發接手、尚未公布等下一次、06:40 仍未公布算錯過、來源失敗每 3 分鐘重試最多 10 次、失敗後成功、不是來源的失敗不重試、觸發錯誤只回報不丟例外、關閉時不做事、交給背景且上一次還在追蹤就跳過。抽查了兩項：`firesAtTaipeiEveningAndNextMorningOnWeekdaysOnly`（週一 14:00 到隔天 14:00 正好 4 次；週五晚上的最後一次在週六 06:40，週六、週日晚上不觸發）和 `sourceFailureRetriesEveryThreeMinutesUpToTenTimes`（等 10 次、每次 3 分鐘，總共觸發 11 次） |
+| 預設（QA）關閉 | 通過 | `self-schedule` 預設跟著 `STOCKWASH_SCHEDULER_ENABLED`；QA compose 是 false，所以預設關閉 |
+| 開啟後其他排程不受影響 | 通過 | 用 `QA_SCHEDULER_ENABLED=true` 開排程，自動觸發會跟著開啟（確認容器內的 `STOCKWASH_SCHEDULER_ENABLED=true`）：003 冒煙 3/3（A7 沒有憑證不能觸發、A8 來源尚未公布不發布並可接手、A1～A5 第一份清單），9.3 分鐘；006 冒煙 5/5（盤中通知、自我喚醒、收盤判斷），22.2 分鐘。兩次的後端 log 都沒有 ERROR，也沒有「每日篩選自動觸發」（真實時鐘不在 22:10 等時間，符合預期） |
+| 啟動時印出「已啟用」 | 不適用 | 程式沒有啟動訊息，「每日篩選自動觸發」只在觸發時才寫，所以 e2e 不能用 log 證明已開啟。spec 沒有要求啟動訊息，不退回；上線抽查要看 22:10 之後的 log |
+| 【上線抽查】實際觸發 | 待抽查 | Spring 的 cron 用真實時鐘，QA 環境的固定時間影響不到；PM 上線後看正式環境 22:10 之後的「每日篩選自動觸發：資料日 … COMPLETED」 |
+
+環境已關閉。
+
 ## 第 2 次測試（2026-12-16）：通過
 
 - jar SHA-256：`913EB8AEDCEEEF93477B3BE55E5A4732754C8FC4CF2CBA8E556ABD2692B1C5ED`
