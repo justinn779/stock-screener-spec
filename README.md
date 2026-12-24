@@ -2,8 +2,8 @@
 
 台美股洗價／評分／回測／智慧單通知原型的**規格與交接文件**，也是開發團隊的唯一事實來源。
 
-- [stock](https://github.com/justinn779/stock)：前端，以及團隊設定（`CLAUDE.md`、`.claude/`）
-- [stock-backend](https://github.com/justinn779/stock-backend)：後端、打包、測試環境
+- [stock-screener](https://github.com/justinn779/stock-screener)：前端，以及團隊設定（`CLAUDE.md`、`.claude/`）
+- [stock-screener-backend](https://github.com/justinn779/stock-screener-backend)：後端、打包、測試環境
 
 ## 內容
 
