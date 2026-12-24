@@ -1,0 +1,17 @@
+2026-12-24T09:08:32.265+08:00  INFO 1 --- [stockwash-backend] [           main] t.j.stockwash.schedule.KeepAliveService  : 自我喚醒已啟用：每隔 PT1M 呼叫公開網址的 /api/health/wake
+2026-12-24T09:09:32.310+08:00 DEBUG 1 --- [stockwash-backend] [     keep-alive] t.j.stockwash.schedule.KeepAliveService  : 自我喚醒成功
+2026-12-24T09:10:32.286+08:00 DEBUG 1 --- [stockwash-backend] [     keep-alive] t.j.stockwash.schedule.KeepAliveService  : 自我喚醒成功
+2026-12-24T09:10:49.433+08:00 ERROR 1 --- [stockwash-backend] [   scheduling-1] t.j.s.s.TelegramNotifierService          : Telegram 輪詢 getUpdates 失敗：I/O error on GET request for "http://sour
+2026-12-24T09:11:32.293+08:00 DEBUG 1 --- [stockwash-backend] [     keep-alive] t.j.stockwash.schedule.KeepAliveService  : 自我喚醒成功
+2026-12-24T09:11:49.440+08:00 ERROR 1 --- [stockwash-backend] [   scheduling-1] t.j.s.s.TelegramNotifierService          : Telegram 輪詢 getUpdates 失敗：I/O error on GET request for "http://sour
+2026-12-24T09:12:32.279+08:00 DEBUG 1 --- [stockwash-backend] [     keep-alive] t.j.stockwash.schedule.KeepAliveService  : 自我喚醒成功
+
+--- thread dump 節錄（09:12:29）
+"keep-alive-timer" #40 daemon prio=5 os_prio=0 cpu=5.06ms elapsed=233.47s tid=0x0000757826756d20 nid=0x4b waiting on con
+   java.lang.Thread.State: TIMED_WAITING (parking)
+--
+"scheduling-1" #54 prio=5 os_prio=0 cpu=787.94ms elapsed=231.32s tid=0x0000757826356990 nid=0x59 waiting on condition  [
+   java.lang.Thread.State: TIMED_WAITING (parking)
+--
+"keep-alive" #72 daemon prio=5 os_prio=0 cpu=18.30ms elapsed=173.47s tid=0x00007576f4001ea0 nid=0x70 waiting on conditio
+   java.lang.Thread.State: WAITING (parking)
